@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://varmad07.github.io/resume/sitemap.xml
+Sitemap: https://dnti07.github.io/resume/sitemap.xml

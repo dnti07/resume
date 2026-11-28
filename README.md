@@ -25,7 +25,7 @@ Repository settings should publish the `main` branch from the repository root. R
 
 ## QR
 Use the stable canonical destination:
-`https://varmad07.github.io/resume/?ref=resume`
+`https://dnti07.github.io/resume/?ref=resume`
 
 The resume file itself can change without changing the printed QR destination.
 

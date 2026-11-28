@@ -130,7 +130,7 @@ async function assert(name,condition,details={}){
   const ogH=await page.locator('meta[property="og:image:height"]').getAttribute("content");
   await assert("OG dimensions are explicit",ogW==="1733"&&ogH==="908",{ogW,ogH});
   await assert("SEO title is production title",(await page.title())==="Mohammad Hammad Faridi · Student, Builder, Researcher",{title:await page.title()});
-  await assert("canonical URL is production URL",(await page.locator('link[rel="canonical"]').getAttribute("href"))==="https://varmad07.github.io/resume/",{canonical:await page.locator('link[rel="canonical"]').getAttribute("href")});
+  await assert("canonical URL is production URL",(await page.locator('link[rel="canonical"]').getAttribute("href"))==="https://dnti07.github.io/resume/",{canonical:await page.locator('link[rel="canonical"]').getAttribute("href")});
   await assert("meta description is precise",(await page.locator('meta[name="description"]').getAttribute("content"))==="Portfolio of Mohammad Hammad Faridi, a Class 12 PCM student exploring software, data science, AI and electronics through projects, research and structured learning.",{description:await page.locator('meta[name="description"]').getAttribute("content")});
   const ogPhysical=await page.evaluate(async()=>{
     const publicSrc=document.querySelector('meta[property="og:image"]')?.content;

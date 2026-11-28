@@ -133,7 +133,7 @@
       "statusDate": "MAY 2026",
       "evidence": {
         "type": "PUBLIC SOURCE",
-        "href": "https://github.com/VARMAD07/halim-nexus-ai",
+        "href": "https://github.com/dnti07/halim-nexus-ai",
         "label": "Public repository + live Streamlit app"
       },
       "history": [
@@ -156,7 +156,7 @@
       "statusDate": "MAY 2026",
       "evidence": {
         "type": "PUBLIC SOURCE",
-        "href": "https://github.com/VARMAD07/study-sync-engine",
+        "href": "https://github.com/dnti07/study-sync-engine",
         "label": "Public GitHub repository"
       },
       "history": [

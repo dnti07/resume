@@ -5,7 +5,7 @@ from urllib.parse import urlparse, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
-SITE_PREFIX = "https://varmad07.github.io/resume/"
+SITE_PREFIX = "https://dnti07.github.io/resume/"
 
 class Collector(HTMLParser):
     def __init__(self):
