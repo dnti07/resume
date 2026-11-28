@@ -99,20 +99,8 @@ async function assert(name,condition,details={}){
   await assert("official course lists are collapsed by default",(await page.locator("#iitm-learning-layers details[open]").count())===0);
   await assert("academic connections are explicit",(await page.locator("#iitm-academic-connections article").count())===5,{count:await page.locator("#iitm-academic-connections article").count()});
   await assert("long-term IITM/electronics intersection is direction-only",(await page.locator("#iitm-long-term-intersection").innerText()).includes("no current-expertise claim")||(await page.locator("#iitm-long-term-intersection").innerText()).includes("Direction only"));
-  const heroBeforeBanner=await page.evaluate(()=>{
-    const hero=document.querySelector("#profile");
-    const banner=document.querySelector(".portfolio-banner");
-    return Boolean(hero&&banner&&(hero.compareDocumentPosition(banner)&Node.DOCUMENT_POSITION_FOLLOWING));
-  });
-  await assert("hero precedes decorative identity banner",heroBeforeBanner);
-  await assert("profile portrait restored",await page.locator(".profile-card.portrait img").count()===1);
-  await assert("sharing metadata uses supplied banner",(await page.locator('meta[property="og:image"]').getAttribute("content")).endsWith("/mhf-banner-spaced-v3.jpg"));
-  const selectedBeforeBanner=await page.evaluate(()=>{
-    const selected=document.querySelector("#selected-work");
-    const banner=document.querySelector(".portfolio-banner");
-    return Boolean(selected&&banner&&(selected.compareDocumentPosition(banner)&Node.DOCUMENT_POSITION_FOLLOWING));
-  });
-  await assert("selected work precedes decorative identity banner",selectedBeforeBanner);
+  await assert("decorative identity banner removed",await page.locator(".portfolio-banner").count()===0);
+  await assert("profile portrait present",await page.locator(".profile-card.portrait img").count()===1);
   const heroText=await page.locator("#profile").innerText();
   await assert("hero communicates student builder researcher",heroText.includes("STUDENT")&&heroText.includes("BUILDER")&&heroText.includes("RESEARCHER"),{heroText:heroText.slice(0,300)});
   await assert("hero communicates software data electronics",heroText.includes("Software")||heroText.includes("SOFTWARE"),{heroText:heroText.slice(0,400)});
@@ -144,7 +132,7 @@ async function assert(name,condition,details={}){
   await assert("evidence definitions available",await page.locator("#evidence .evidence-help").count()===1);
   await assert("current school evidence is classified",(await page.locator("#ev-edu-002").innerText()).includes("SUPPLIED DOCUMENT")&&(await page.locator("#ev-edu-002").innerText()).includes(state.academics.school.status),{text:await page.locator("#ev-edu-002").innerText()});
   const ogImage=await page.locator('meta[property="og:image"]').getAttribute("content");
-  await assert("OG image points to dedicated banner asset",Boolean(ogImage&&ogImage.includes("assets/images/og/mhf-banner-spaced-v3.jpg")),{ogImage});
+  await assert("OG image points to dedicated banner asset",Boolean(ogImage&&ogImage.includes("assets/images/og/portfolio-editorial.jpg")),{ogImage});
 
   const headerChecks=await page.locator(".section-head").evaluateAll(headers=>headers.map((h,index)=>{
     const title=h.querySelector("h2");
@@ -258,7 +246,6 @@ async function assert(name,condition,details={}){
   report.desktop={
     title:await page.title(),
     documentHeight:await page.evaluate(()=>document.documentElement.scrollHeight),
-    bannerSrc:await page.locator(".portfolio-banner img").evaluate(i=>i.currentSrc),
     portraitCount:await page.locator(".profile-card.portrait").count(),
     imageCount:images.length
   };
@@ -318,13 +305,11 @@ async function assert(name,condition,details={}){
   await assert("mobile IITM learning layers stack",Boolean(mobileLayer&&mobileLayer.width>330&&mobileLayer.width<390),{mobileLayer});
   await page.locator("#iitm-learning").screenshot({path:`${OUT}/mobile-iitm-learning.png`});
 
-  await page.locator(".portfolio-banner").scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   const mobileImages=await imageStatus(page);
   const broken=mobileImages.filter(i=>!i.complete||i.naturalWidth===0);
   await assert("mobile images load",broken.length===0,{broken});
   report.mobile={
-    bannerSrc:await page.locator(".portfolio-banner img").evaluate(i=>i.currentSrc),
     portraitCount:await page.locator(".profile-card.portrait").count(),
     scrollWidth:await page.evaluate(()=>document.documentElement.scrollWidth),
     innerWidth:await page.evaluate(()=>innerWidth)
@@ -332,7 +317,6 @@ async function assert(name,condition,details={}){
 
   await page.emulateMedia({media:"print"});
   await assert("print hides navigation",(await page.locator(".topbar").evaluate(e=>getComputedStyle(e).display))==="none");
-  await assert("print hides decorative banner",(await page.locator(".portfolio-banner").evaluate(e=>getComputedStyle(e).display))==="none");
   await assert("print hides hero side",(await page.locator(".hero-side").evaluate(e=>getComputedStyle(e).display))==="none");
   await page.close();
 }

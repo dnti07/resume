@@ -1488,3 +1488,39 @@ html[dir="rtl"] h1[dir="ltr"]{text-align:right}
 }
 
 html[lang="ja"] :is(.section-head h2+p,.micro,.badge,.record-type,.course-status-chip){letter-spacing:normal}
+
+/* Editorial masthead and credential plates. */
+@media screen {
+  :root { --bg:#f8f7f3; --panel:#fffefa; --ink:#202d2a; --muted:#515e58; --line:#d3d8d0; --accent:#305f50; --accent-2:#9db6a8; }
+  html[data-theme="lab"] { --bg:#141c1a; --panel:#1b2622; --ink:#f2f0e8; --muted:#bdc8c0; --line:#3c4b43; --accent:#a8d8bb; --accent-2:#718f7e; }
+  .grid-bg { display:none }
+  .hero { border-block-end:1px solid var(--line) }
+  .hero h1, .section-head h2, .selected-highlights h2, .current-status-panel>header h2 {
+    font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.038em;
+  }
+  .hero h1 { font-size:clamp(3.05rem,6.1vw,6.2rem); line-height:.99; margin-block:20px; }
+  .hero-copy .micro { color:var(--accent); letter-spacing:.12em; }
+  .hero-copy .lede { font-size:clamp(1.12rem,1.6vw,1.5rem); line-height:1.5; max-width:39ch; }
+  .hero .actions { margin-block-start:1.45rem; }
+  .hero .btn { border-radius:4px; padding:9px 15px; }
+  .hero .btn.primary { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+  .hero-copy .contact-rail { border-inline:0; box-shadow:none; }
+  .hero-side .profile-card.portrait { border:0; box-shadow:none; background:transparent; }
+  .hero-side .profile-card.portrait img { border-radius:2px; }
+  .hero-side .profile-card.portrait figcaption { padding:10px 0; border-block-end:1px solid var(--line); background:transparent; color:var(--muted); }
+  #credentials .credential-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+  #credentials .credential-image-wrap { height:168px; padding:12px; background:#fff; border-color:#e0e4df; }
+  #credentials .credential-art { width:140px; height:140px; max-width:100%; max-height:100%; object-fit:contain; }
+  html[lang="ar"] :is(.hero-copy .micro,.section-head h2) { letter-spacing:normal; }
+}
+@media screen and (max-width:720px) {
+  .hero { padding-block:30px 36px; }
+  .hero h1 { font-size:clamp(2.85rem,11vw,4.1rem); }
+  .hero-copy .lede { font-size:1.16rem; }
+  .hero-side .profile-card.portrait { max-width:230px; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .hero-copy,.hero-side { animation:editorial-enter .46s ease-out backwards; }
+  .hero-side { animation-delay:80ms; }
+  @keyframes editorial-enter { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+}
