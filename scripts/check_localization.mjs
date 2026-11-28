@@ -27,7 +27,10 @@ try{
     return [...document.querySelectorAll("[data-i18n]")].filter(el=>typeof map[el.dataset.i18n]!=="string"||el.textContent!==map[el.dataset.i18n]).map(el=>el.dataset.i18n);
    },language);
    await page.locator('.matrix a[href="#cred-nasa"]').scrollIntoViewIfNeeded();
-   const skill=await page.locator('.matrix a[href="#cred-nasa"]').innerText();
+   const skillLink=page.locator('.matrix a[href="#cred-nasa"]');
+   const expectedSkill=language==="ja"?"オープンサイエンス":"العلوم المفتوحة";
+   await page.waitForFunction(expected=>document.querySelector('.matrix a[href="#cred-nasa"]').textContent===expected,expectedSkill);
+   const skill=await skillLink.textContent();
    check(skill===(language==="ja"?"オープンサイエンス":"العلوم المفتوحة"),language+" credential-backed skills translated: "+JSON.stringify(skill));
    check(audit.length===0,language+" complete keyed translations: "+audit.join(", "));
    const status=await page.locator('[data-state-status="academics.iitm.status"]').first().innerText();
