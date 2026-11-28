@@ -1568,3 +1568,5 @@ html[lang="ja"] :is(.section-head h2+p,.micro,.badge,.record-type,.course-status
     align-items: center;
   }
 }
+
+.secondary-skills i { display:inline-block; margin-inline-end:.65em; }

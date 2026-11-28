@@ -32,8 +32,8 @@ function renderCourseStateList(container,courses,kind,t){
   for(const course of visible){
     const item=document.createElement("div");
     item.className="course-state-item";
-    const name=document.createElement("span");name.textContent=course.name;
-    const meta=document.createElement("small");meta.textContent=[course.code,course.record?.date,course.record?.evidence?.type].filter(Boolean).join(" · ");
+    const name=document.createElement("span");name.textContent=t("_literal",course.name);
+    const meta=document.createElement("small");meta.textContent=[course.code,course.record?.date,course.record?.evidence?.type].filter(Boolean).map(value=>t("_literal",value)).join(" · ");
     item.append(name,courseStatusChip(course.record,t),meta);
     container.append(item);
   }
@@ -56,8 +56,8 @@ function populateIitmCourseDetails(details,group,curriculum,state,t){
   for(const course of coursesForArchitectureGroup(group,curriculum)){
     const record=courseStateRecord(course.code,state,curriculum);
     const li=document.createElement("li");
-    const name=document.createElement("span");name.textContent=course.name;
-    const meta=document.createElement("small");meta.textContent=`${course.code} · ${course.credits} cr · ${course.officialLevel}`;
+    const name=document.createElement("span");name.textContent=t("_literal",course.name);
+    const meta=document.createElement("small");meta.textContent=`${course.code} · ${course.credits} ${t("_literal","cr")} · ${t("_literal",course.officialLevel)}`;
     li.append(name,meta,courseStatusChip(record,t));
     list.append(li);
   }
@@ -103,7 +103,7 @@ export function renderIitmLearning(curriculum,state,t=(key,fallback)=>fallback){
     const strong=document.createElement("strong");
     strong.textContent=t("iitmLearning.qualifierLabel","OFFICIAL QUALIFIER CONTEXT");
     const p=document.createElement("p");
-    const names=(curriculum.qualifierContext?.courseCodes||[]).map(code=>curriculum.courses?.[code]?.name).filter(Boolean);
+    const names=(curriculum.qualifierContext?.courseCodes||[]).map(code=>curriculum.courses?.[code]?.name).filter(Boolean).map(name=>t("_literal",name));
     p.textContent=programmeStatus==="QUALIFIER PATHWAY"
       ? `${t("iitmLearning.qualifierCurrent","The current programme state is Qualifier Pathway. IIT Madras states that regular-entry qualifier preparation uses four weeks of content from:")} ${names.join(" · ")}. ${t("iitmLearning.qualifierCaution","This is qualifier content, not a claim that these courses are completed or formally registered.")}`
       : curriculum.qualifierContext?.note||"";
@@ -133,7 +133,7 @@ export function renderIitmLearning(curriculum,state,t=(key,fallback)=>fallback){
       const h3=document.createElement("h3");h3.textContent=t("_literal",group.label);
       const officialLevels=[...new Set(coursesForArchitectureGroup(group,curriculum).map(c=>c.officialLevel))];
       const level=document.createElement("small");
-      level.textContent=`${t("iitmLearning.portfolioGroup","PORTFOLIO VIEW")} · ${officialLevels.join(" / ")}`;
+      level.textContent=`${t("iitmLearning.portfolioGroup","PORTFOLIO VIEW")} · ${officialLevels.map(level=>t("_literal",level)).join(" / ")}`;
       title.append(h3,level);head.append(num,title);article.append(head);
 
       const meaning=document.createElement("div");meaning.className="iitm-meaning-grid";

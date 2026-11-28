@@ -360,7 +360,7 @@ const reviewerMode=params.get("view")==="reviewer";
 if(reviewerMode){document.body.dataset.view="reviewer";const note=$("#reviewer-mode-note");if(note)note.hidden=false;}
 
 const toast=(msg)=>{const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove("show"),1600)};
-$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast(lang==="ar"?"تم النسخ":lang==="ja"?"コピーしました":"Copied");}catch{toast("Copy: "+b.dataset.copy)}}));
+$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast(lang==="ar"?"تم النسخ":lang==="ja"?"コピーしました":"Copied");}catch{toast((lang==="ar"?"انسخ: ":lang==="ja"?"コピー: ":"Copy: ")+b.dataset.copy)}}));
 
 const dialog=$("#search-dialog"),input=$("#search-input"),results=$("#search-results");
 const index=[

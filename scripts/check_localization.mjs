@@ -26,6 +26,8 @@ try{
     const map=await fetch("translations/"+l+".json").then(r=>r.json());
     return [...document.querySelectorAll("[data-i18n]")].filter(el=>typeof map[el.dataset.i18n]!=="string"||el.textContent!==map[el.dataset.i18n]).map(el=>el.dataset.i18n);
    },language);
+   const skill=await page.locator('.matrix a[href="#cred-nasa"]').innerText();
+   check(skill===(language==="ja"?"オープンサイエンス":"العلوم المفتوحة"),language+" credential-backed skills translated");
    check(audit.length===0,language+" complete keyed translations: "+audit.join(", "));
    const status=await page.locator('[data-state-status="academics.iitm.status"]').first().innerText();
    check(status!=="QUALIFIER PATHWAY",language+" translated qualifier status");

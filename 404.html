@@ -18,5 +18,20 @@
       <div class="actions"><a class="btn primary" href="./">Return home</a><a class="btn" href="./#evidence">Evidence centre</a></div>
     </section>
   </main>
+<script>
+(() => {
+  let lang = navigator.language.slice(0,2);
+  try { lang = localStorage.getItem("mhf-lang") || lang; } catch {}
+  const copy = {
+    ja: ["404 / ページが見つかりません", "ページが見つかりません", "このアドレスにページはありません。プロフィールまたは裏付け資料のページからご覧ください。", "プロフィールへ", "裏付け資料へ"],
+    ar: ["404 / الصفحة غير موجودة", "تعذّر العثور على الصفحة", "يمكنك متابعة التصفح من الملف الشخصي أو الانتقال إلى مركز الأدلة.", "العودة إلى الملف الشخصي", "مركز الأدلة"]
+  }[lang];
+  if (!copy) return;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = copy[1] + " — Mohammad Hammad Faridi";
+  document.querySelectorAll(".micro,h1,.lede,.actions a").forEach((el,i)=>el.textContent=copy[i]);
+})();
+</script>
 </body>
 </html>
