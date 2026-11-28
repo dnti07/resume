@@ -1057,5 +1057,9 @@
     "Discrete Mathematics": "離散数学",
     "Sequential Decision Making": "逐次意思決定",
     "Linear Models with Applications": "線形モデルとその応用"
-  }
+  },
+  "skills.openScience": "オープンサイエンス",
+  "skills.googleAI": "Google の AI 講座",
+  "skills.kubernetes": "Kubernetes と Google Kubernetes Engine",
+  "skills.cloudNetworking": "Google Cloud のネットワーク構築"
 }

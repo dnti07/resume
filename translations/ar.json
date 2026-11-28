@@ -1057,5 +1057,9 @@
     "Discrete Mathematics": "الرياضيات المتقطعة",
     "Sequential Decision Making": "اتخاذ القرار المتسلسل",
     "Linear Models with Applications": "النماذج الخطية وتطبيقاتها"
-  }
+  },
+  "skills.openScience": "العلوم المفتوحة",
+  "skills.googleAI": "دورات الذكاء الاصطناعي من Google",
+  "skills.kubernetes": "Kubernetes ومحرك Google Kubernetes Engine",
+  "skills.cloudNetworking": "إعداد الشبكات على Google Cloud"
 }
