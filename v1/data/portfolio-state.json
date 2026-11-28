@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 2,
+  "asOf": "SEP 2026",
+  "validityWindow": "SEP 2026 → SEP 2027",
+  "profile": {
+    "stage": "CLASS 12 · PCM",
+    "stageDate": "2026–27",
+    "location": "Kanpur, India",
+    "schoolSystem": "CBSE",
+    "status": "ACTIVE",
+    "evidence": {
+      "type": "SUPPLIED DOCUMENT",
+      "label": "Current school / academic record reviewed",
+      "href": "#ev-edu-002"
+    }
+  },
+  "statusDefinitions": {
+    "PLANNED": "Not yet applied or started; direction only.",
+    "PREPARING": "Preparation is active, with no submitted application or completed milestone implied.",
+    "APPLIED": "Application submitted.",
+    "SUBMITTED": "Work formally submitted.",
+    "UNDER REVIEW": "A submitted item is under formal review.",
+    "QUALIFIER PATHWAY": "Registered in the qualifier-stage admissions pathway; not admission or enrolment.",
+    "QUALIFIED": "Required qualifier milestone completed.",
+    "ADMITTED": "Formal admission confirmed.",
+    "ENROLLED": "Formal enrolment completed.",
+    "ACTIVE": "Currently active.",
+    "COMPLETED": "Completed.",
+    "PUBLISHED": "Formally published in the stated venue.",
+    "PREPRINT": "Public manuscript available before peer-reviewed journal publication.",
+    "MANUSCRIPT": "Research manuscript; not presented as peer-reviewed publication.",
+    "IN PROGRESS": "Work is actively in progress.",
+    "ARCHIVED": "Historical item retained for record.",
+    "VERIFIED": "Evidence independently or issuer-verified as specified.",
+    "SELF-REPORTED": "Supported only by applicant-supplied record.",
+    "LEARNING DIRECTION": "Area of study or technical direction; not claimed expertise.",
+    "PROTOTYPE": "Implemented prototype; not presented as production deployment.",
+    "OPEN SOURCE": "Public source repository available.",
+    "ACCEPTED": "Formally accepted by the stated venue or programme; publication/enrolment is a separate later state.",
+    "IN DEVELOPMENT": "Actively being developed.",
+    "MAINTAINED": "Completed enough for use and still being maintained."
+  },
+  "academics": {
+    "school": {
+      "id": "school",
+      "category": "ACADEMIC",
+      "label": "CBSE · Class 12 PCM",
+      "shortLabel": "CBSE Class 12 PCM",
+      "status": "ACTIVE",
+      "statusDate": "2026–27",
+      "dashboard": true,
+      "evidence": {
+        "type": "SUPPLIED DOCUMENT",
+        "href": "#ev-edu-002",
+        "label": "Current school / academic record reviewed"
+      },
+      "note": "Current senior-secondary study in Physics, Chemistry and Mathematics. This is a present school-stage record, not a completed Class 12 result.",
+      "history": [
+        {
+          "status": "ACTIVE",
+          "date": "2026–27",
+          "sortKey": 20260901,
+          "evidenceType": "SUPPLIED DOCUMENT",
+          "note": "Class 12 PCM academic year 2026–27."
+        }
+      ]
+    },
+    "iitm": {
+      "id": "iitm",
+      "category": "ACADEMIC",
+      "label": "IIT Madras · BS Data Science and Applications",
+      "shortLabel": "IITM BS DS&A",
+      "status": "QUALIFIER PATHWAY",
+      "statusDate": "SEP 2026",
+      "evidence": {
+        "type": "PORTAL EVIDENCE",
+        "href": "#ev-edu-001",
+        "label": "Private IITM portal evidence reviewed"
+      },
+      "note": "Qualifier-stage admissions pathway. This is not presented as admission, enrolment or degree completion.",
+      "history": [
+        {
+          "status": "QUALIFIER PATHWAY",
+          "date": "SEP 2026",
+          "sortKey": 20260900,
+          "evidenceType": "PORTAL EVIDENCE",
+          "note": "Application accepted; supplied dashboard evidence showed QUALIFIER level at capture."
+        }
+      ],
+      "courseStatuses": {},
+      "curriculum": {
+        "source": "data/iitm-curriculum.json",
+        "verifiedAt": "20 SEP 2026",
+        "officialPage": "https://study.iitm.ac.in/ds/academics.html",
+        "qualifierPage": "https://study.iitm.ac.in/ds/admissions.html"
+      },
+      "dashboard": true,
+      "transitionModel": "iitm",
+      "activityModel": "iitmActivity"
+    },
+    "engineering": {
+      "id": "engineering",
+      "category": "ACADEMIC DIRECTION",
+      "label": "On-campus Electronics / ECE / Mechatronics degree",
+      "shortLabel": "Engineering pathway",
+      "status": "PLANNED",
+      "statusDate": "SEP 2026",
+      "evidence": {
+        "type": "SELF-REPORTED",
+        "href": "#academic-path",
+        "label": "Applicant-declared academic direction"
+      },
+      "note": "Separate degree pathway. No institution, application, admission or enrolment is claimed until verified.",
+      "history": [
+        {
+          "status": "PLANNED",
+          "date": "SEP 2026",
+          "sortKey": 20260900,
+          "evidenceType": "SELF-REPORTED",
+          "note": "Direction only; not an earned or admitted qualification."
+        }
+      ],
+      "dashboard": false,
+      "transitionModel": "application"
+    }
+  },
+  "projects": {
+    "halim": {
+      "id": "halim",
+      "category": "PROJECT",
+      "label": "Halim Nexus AI",
+      "status": "PROTOTYPE",
+      "statusDate": "MAY 2026",
+      "evidence": {
+        "type": "PUBLIC SOURCE",
+        "href": "https://github.com/dnti07/halim-nexus-ai",
+        "label": "Public repository + live Streamlit app"
+      },
+      "history": [
+        {
+          "status": "PROTOTYPE",
+          "date": "MAY 2026",
+          "sortKey": 20260500,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Public repository and live application available."
+        }
+      ],
+      "role": "Builder / developer",
+      "transitionModel": "project"
+    },
+    "studysync": {
+      "id": "studysync",
+      "category": "PROJECT",
+      "label": "StudySyncEngine",
+      "status": "OPEN SOURCE",
+      "statusDate": "MAY 2026",
+      "evidence": {
+        "type": "PUBLIC SOURCE",
+        "href": "https://github.com/dnti07/study-sync-engine",
+        "label": "Public GitHub repository"
+      },
+      "history": [
+        {
+          "status": "OPEN SOURCE",
+          "date": "MAY 2026",
+          "sortKey": 20260500,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Public source repository available."
+        }
+      ],
+      "role": "Builder / developer",
+      "transitionModel": "project"
+    }
+  },
+  "research": {
+    "healthcare": {
+      "id": "healthcare",
+      "category": "RESEARCH",
+      "label": "AI-Assisted Healthcare Systems",
+      "status": "PREPRINT",
+      "statusDate": "JUN 2026",
+      "source": "Zenodo",
+      "sourceHref": "https://zenodo.org/records/20707263",
+      "evidence": {
+        "type": "PUBLIC SOURCE",
+        "href": "https://zenodo.org/records/20707263",
+        "label": "Zenodo public archive"
+      },
+      "peerReview": "NOT PEER-REVIEWED",
+      "note": "Preprint and research-learning record; not presented as a peer-reviewed journal publication.",
+      "history": [
+        {
+          "status": "SUBMITTED",
+          "date": "2026",
+          "sortKey": 20260001,
+          "evidenceType": "SUPPLIED DOCUMENT",
+          "note": "Submitted to JMIR AI; that submission was not accepted for journal publication."
+        },
+        {
+          "status": "PREPRINT",
+          "date": "JUN 2026",
+          "sortKey": 20260623,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Public preprint available on Zenodo."
+        }
+      ],
+      "priorSubmissionOutcome": "JOURNAL SUBMISSION NOT ACCEPTED",
+      "transitionModel": "research"
+    },
+    "metabasis": {
+      "id": "metabasis",
+      "category": "RESEARCH",
+      "label": "METABASIS / Books vs. Reels",
+      "status": "MANUSCRIPT",
+      "statusDate": "2026",
+      "source": "Supplied research files",
+      "sourceHref": "https://drive.google.com/drive/folders/1amILTpPs7zl2SLiqWDBmldaTK4t1mohw?usp=drive_link",
+      "evidence": {
+        "type": "SUPPLIED DOCUMENT",
+        "href": "#ev-research-002",
+        "label": "Supplied research files"
+      },
+      "peerReview": "NOT PEER-REVIEWED",
+      "note": "Independent manuscript; provisional concepts remain explicitly identified as requiring validation.",
+      "history": [
+        {
+          "status": "MANUSCRIPT",
+          "date": "2026",
+          "sortKey": 20260000,
+          "evidenceType": "SUPPLIED DOCUMENT",
+          "note": "Independent manuscript."
+        }
+      ],
+      "transitionModel": "research"
+    }
+  },
+  "capabilities": {
+    "currentExperience": [
+      "Python",
+      "Automation",
+      "Streamlit",
+      "SQLite",
+      "AI integration",
+      "OCR",
+      "Systems development"
+    ],
+    "activeLearning": [
+      "Data Science + AI",
+      "Open Science practice",
+      "Electronics foundations · self-directed"
+    ],
+    "futureDirection": [
+      "Embedded Systems",
+      "Digital Logic",
+      "Circuits",
+      "Computer Architecture",
+      "VLSI",
+      "Semiconductors",
+      "Microelectronics",
+      "Hardware-Software Co-design"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "SEP 2026",
+      "sortKey": 20260920,
+      "text": "Centralized status architecture, evidence-linked milestones and future-proof update workflow introduced.",
+      "title": "STATE + EVIDENCE ARCHITECTURE"
+    },
+    {
+      "date": "SEP 2026",
+      "sortKey": 20260920,
+      "text": "IIT Madras learning trajectory added from the current official curriculum, with personal course states kept evidence-gated.",
+      "title": "IITM LEARNING ARCHITECTURE"
+    },
+    {
+      "date": "20 SEP 2026",
+      "sortKey": 20260920.5,
+      "text": "Status, reviewer-summary, QA and evidence-maintenance architecture tightened without changing the visual identity.",
+      "title": "REVIEWER + QA HARDENING"
+    },
+    {
+      "date": "20 SEP 2026",
+      "sortKey": 20260920.9,
+      "title": "FINAL PRODUCTION PASS",
+      "text": "Final production pass completed: centralized state presentation, IITM qualifier/activity distinction, international and language wording, runtime placeholder checks, project/research transition readiness, and production QA were tightened without changing the visual identity."
+    }
+  ],
+  "lastVerified": "20 SEP 2026",
+  "transitionModels": {
+    "iitm": {
+      "QUALIFIER PATHWAY": "QUALIFIED",
+      "QUALIFIED": "ADMITTED",
+      "ADMITTED": "ENROLLED",
+      "ENROLLED": "ACTIVE"
+    },
+    "application": {
+      "PLANNED": "APPLIED",
+      "APPLIED": "ADMITTED",
+      "ADMITTED": "ENROLLED",
+      "ENROLLED": "ACTIVE"
+    },
+    "research": {
+      "MANUSCRIPT": "PREPRINT",
+      "PREPRINT": "SUBMITTED",
+      "SUBMITTED": "UNDER REVIEW",
+      "UNDER REVIEW": "ACCEPTED",
+      "ACCEPTED": "PUBLISHED"
+    },
+    "project": {
+      "PROTOTYPE": "ACTIVE",
+      "OPEN SOURCE": "ACTIVE",
+      "IN DEVELOPMENT": "ACTIVE",
+      "ACTIVE": "COMPLETED",
+      "COMPLETED": "MAINTAINED",
+      "MAINTAINED": "ARCHIVED"
+    }
+  },
+  "presentationModels": {
+    "iitmActivity": {
+      "QUALIFIER PATHWAY": "PREPARING",
+      "QUALIFIED": "QUALIFIED",
+      "ADMITTED": "ADMITTED",
+      "ENROLLED": "ENROLLED",
+      "ACTIVE": "ACTIVE"
+    }
+  }
+}

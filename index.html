@@ -84,13 +84,14 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="edition.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <div class="grid-bg" aria-hidden="true"></div>
 <header class="topbar" id="top">
-  <a class="brand" href="#top" title="Mohammad Hammad Faridi home"><b>MHF</b><small>PROFILE / 2026</small></a>
+  <a class="brand" href="#top" title="Mohammad Hammad Faridi home"><b>MHF</b><small>Portfolio 2.0</small></a>
   <nav class="desktop-nav" aria-label="Primary">
     <a href="#profile" data-i18n="nav.profile">Profile</a><a href="#academic-path" data-i18n="nav.academics">Academics</a><a href="#work" data-i18n="nav.work">Work</a><a href="#research" data-i18n="nav.research">Research</a><a href="#evidence" data-i18n="nav.evidence">Evidence</a><a href="#credentials" data-i18n="nav.credentials">Credentials</a><a href="#resume" data-i18n="nav.resume">Résumé</a><a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -515,34 +516,35 @@
 
 <section class="indexed" id="credentials">
   <header class="section-head"><p>10 / VERIFIED LEARNING</p><h2 data-i18n="credentials.title">Credentials</h2><p data-i18n="credentials.intro">Issuer links are surfaced directly. A credential is evidence of completed learning, not a claim of expert mastery.</p></header>
+  <div class="issuer-filters" role="group" aria-label="Issuer"><button data-issuer="*" aria-pressed="true">All</button><button data-issuer="NASA" aria-pressed="false">NASA</button><button data-issuer="GOOGLE" aria-pressed="false">Google</button><button data-issuer="GOOGLE CLOUD" aria-pressed="false">Google Cloud</button></div>
   <div class="credential-grid">
     <article id="cred-nasa">
       <span>NASA</span>
-      <div class="credential-image-wrap"><img class="credential-art" src="assets/images/badges/nasa-open-science.png" alt="NASA Open Science Essentials badge" loading="lazy" decoding="async"></div>
+      <button type="button" class="credential-image-wrap" aria-haspopup="dialog"><img class="credential-art" src="assets/images/badges/nasa-open-science.png" alt="NASA Open Science Essentials badge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
       <h3>Open Science Essentials</h3><time>18 Aug 2026</time>
       <a href="https://www.credly.com/badges/3130e165-354e-4fb5-991a-3544ddbcebe9/public_url" target="_blank" rel="noopener" data-i18n="verify.issuer">Issuer verification ↗</a>
     </article>
     <article id="cred-ai-pro">
       <span>GOOGLE</span>
-      <div class="credential-image-wrap"><img class="credential-art" src="assets/images/badges/google-ai-professional.png" alt="Google AI Professional Certificate badge" loading="lazy" decoding="async"></div>
+      <button type="button" class="credential-image-wrap" aria-haspopup="dialog"><img class="credential-art" src="assets/images/badges/google-ai-professional.png" alt="Google AI Professional Certificate badge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
       <h3>Google AI Professional Certificate</h3><time>18 May 2026</time>
       <a href="https://www.credly.com/badges/745a7b1b-beca-48ac-bc81-48c17745a6a6/public_url" target="_blank" rel="noopener" data-i18n="verify.issuer">Issuer verification ↗</a>
     </article>
     <article id="cred-cloud-network">
       <span>GOOGLE CLOUD</span>
-      <div class="credential-image-wrap"><img class="credential-art" src="assets/images/badges/google-cloud-network.png" alt="Develop Your Google Cloud Network skill badge" loading="lazy" decoding="async"></div>
+      <button type="button" class="credential-image-wrap" aria-haspopup="dialog"><img class="credential-art" src="assets/images/badges/google-cloud-network.png" alt="Develop Your Google Cloud Network skill badge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
       <h3>Develop Your Google Cloud Network</h3><time>10 May 2026</time>
       <a href="https://www.credly.com/badges/c6d228f7-9619-495d-ba75-1ce7c43ac284/public_url" target="_blank" rel="noopener" data-i18n="verify.issuer">Issuer verification ↗</a>
     </article>
     <article>
       <span>GOOGLE</span>
-      <div class="credential-image-wrap"><img class="credential-art" src="assets/images/badges/google-ai-essentials.png" alt="Google AI Essentials V1 badge" loading="lazy" decoding="async"></div>
+      <button type="button" class="credential-image-wrap" aria-haspopup="dialog"><img class="credential-art" src="assets/images/badges/google-ai-essentials.png" alt="Google AI Essentials V1 badge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
       <h3>Google AI Essentials V1</h3><time>09 May 2026</time>
       <a href="https://www.credly.com/badges/56b35774-0d42-444f-b7fe-7b89dba6e772/public_url" target="_blank" rel="noopener" data-i18n="verify.issuer">Issuer verification ↗</a>
     </article>
     <article id="cred-kubernetes">
       <span>GOOGLE CLOUD</span>
-      <div class="credential-image-wrap"><img class="credential-art" src="assets/images/badges/google-cloud-kubernetes.png" alt="Deploy Kubernetes Applications on Google Cloud skill badge" loading="lazy" decoding="async"></div>
+      <button type="button" class="credential-image-wrap" aria-haspopup="dialog"><img class="credential-art" src="assets/images/badges/google-cloud-kubernetes.png" alt="Deploy Kubernetes Applications on Google Cloud skill badge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
       <h3>Deploy Kubernetes Applications on Google Cloud</h3><time>08 May 2026</time>
       <a href="https://www.credly.com/badges/0bcc9ef7-f8db-4a3a-820f-0a7861697bc2/public_url" target="_blank" rel="noopener" data-i18n="verify.issuer">Issuer verification ↗</a>
     </article>
@@ -614,10 +616,12 @@
 </section>
 </main>
 
-<footer id="contact"><div><b>Mohammad Hammad Faridi</b><p class="contact-purpose" data-i18n="contact.purpose">Admissions · research · collaboration · technical opportunities</p><span data-state="profile.location">Kanpur, India</span><a href="mailto:mhammadfaridi07@gmail.com">mhammadfaridi07@gmail.com</a></div><nav><a href="https://github.com/dnti07" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hammadfaridi07" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener">ORCID</a><a href="?view=reviewer#profile" data-i18n="footer.reviewer">Reviewer view</a><button class="copy" data-copy="0009-0002-3228-3335" data-i18n="copy.orcid">Copy ORCID</button></nav><p data-i18n="footer.line">Built as a living record of work, evidence and learning.</p></footer>
+<footer id="contact"><div><b>Mohammad Hammad Faridi</b><p class="contact-purpose" data-i18n="contact.purpose">Admissions · research · collaboration · technical opportunities</p><span data-state="profile.location">Kanpur, India</span><a href="mailto:mhammadfaridi07@gmail.com">mhammadfaridi07@gmail.com</a></div><nav><a href="https://github.com/dnti07" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hammadfaridi07" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener">ORCID</a><a href="v1/">Portfolio 1.0</a><a href="?view=reviewer#profile" data-i18n="footer.reviewer">Reviewer view</a><button class="copy" data-copy="0009-0002-3228-3335" data-i18n="copy.orcid">Copy ORCID</button></nav><p data-i18n="footer.line">Built as a living record of work, evidence and learning.</p></footer>
 
 <button id="search-button" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog"><kbd>Ctrl</kbd><kbd>K</kbd><span data-i18n="search.label">Search record</span></button>
 <dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-panel"><header><h2 id="search-title" data-i18n="search.title">Search the record</h2><button aria-label="Close">×</button></header><input id="search-input" type="search" autocomplete="off" placeholder="Projects, research, skills, evidence…" aria-label="Search portfolio record"><div id="search-results"></div></form></dialog>
+<dialog id="badge-detail" aria-labelledby="badge-title"><div class="badge-sheet"><form method="dialog"><button id="badge-close" autofocus>Close</button></form><h2 id="badge-title"></h2><a target="_blank" rel="noopener">Issuer verification ↗</a></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="script.js" defer></script>
+<script src="edition.js" defer></script>
 </body></html>

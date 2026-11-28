@@ -228,8 +228,14 @@ async function assert(name,condition,details={}){
   await assert("reduced motion disables smooth scrolling",reducedMotion.scrollBehavior==="auto",{reducedMotion});
   await page.emulateMedia({reducedMotion:"no-preference"});
 
+  await page.locator('[data-issuer="NASA"]').click();
+  await assert("issuer filter shows the NASA card only",await page.locator("#credentials article:visible").count()===1);
+  await page.locator("#cred-nasa button").click();
+  await assert("expanded badge opens",await page.locator("#badge-detail").isVisible());
+  await page.keyboard.press("Escape");
+  await page.locator('[data-issuer="*"]').click();
   const badges=await page.locator("#credentials .credential-art").evaluateAll(imgs=>imgs.map(i=>({src:i.currentSrc||i.src,w:i.naturalWidth,h:i.naturalHeight})));
-  await assert("five credential badges render",badges.length===5 && badges.every(x=>x.w>0),{badges});
+  await assert("five credential badges render",badges.length===5 && badges.every(x=>x.w>=600),{badges});
 
   for(const [sel,file] of [["#current-status","desktop-current-status.png"],["#academic-path","desktop-academic-path.png"],["#iitm-learning","desktop-iitm-learning.png"],["#next","desktop-system-layers.png"],["#research","desktop-research.png"],[".dpg","desktop-dpg.png"],["#credentials","desktop-credentials.png"],["#evidence","desktop-evidence.png"]]){
     const loc=page.locator(sel); await loc.scrollIntoViewIfNeeded(); await page.waitForTimeout(200); await loc.screenshot({path:`${OUT}/${file}`});
