@@ -340,6 +340,13 @@ for(const vp of requiredViewports){
   await assert(`viewport ${vp.name} no page errors`,pageErrors.length===0,{pageErrors});
   await assert(`viewport ${vp.name} no console errors`,consoleErrors.length===0,{consoleErrors});
   await assert(`viewport ${vp.name} no failed requests`,failedRequests.length===0,{failedRequests});
+  await page.locator("#status-timeline article time").first().waitFor();
+  const datesHaveClearance=await page.locator("#status-timeline article").evaluateAll(rows=>rows.every(row=>{
+    const date=row.querySelector("time").getBoundingClientRect();
+    const edge=row.getBoundingClientRect();
+    return date.left-edge.left>=15 && edge.right-date.right>=15;
+  }));
+  await assert(`viewport ${vp.name} milestone dates clear both edges`,datesHaveClearance);
   const heroBox=await page.locator("#profile").boundingBox();
   const heroTitle=await page.locator("#profile h1").boundingBox();
   await assert(`viewport ${vp.name} hero title visible`,Boolean(heroBox&&heroTitle&&heroTitle.width>0&&heroTitle.height>0),{heroBox,heroTitle});

@@ -1529,3 +1529,42 @@ html[lang="ja"] :is(.section-head h2+p,.micro,.badge,.record-type,.course-status
   .hero-copy .contact-rail { grid-template-columns:minmax(0,1fr); }
   .hero-copy .contact-rail a { grid-template-columns:68px minmax(0,1fr); padding:7px 0; border-inline:0; }
 }
+
+/* Keep dates clear of the milestone rule in both reading directions. */
+#status-timeline article {
+  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr) auto;
+  grid-template-areas: "date detail link";
+  align-items: start;
+  gap: .65rem clamp(1rem, 2.6vw, 2.5rem);
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border-inline: 0;
+  box-shadow: none;
+}
+#status-timeline article + article { border-block-start: 0; }
+#status-timeline article.current-milestone { border-inline-start: 3px solid var(--accent); }
+#status-timeline article > time {
+  grid-area: date;
+  font: 600 .8rem/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
+}
+#status-timeline article > div { grid-area: detail; }
+#status-timeline article h3 { margin-block: .25rem .45rem; line-height: 1.35; }
+#status-timeline article p, #status-timeline article p small { font-size: .84rem; line-height: 1.55; }
+#status-timeline .milestone-link {
+  grid-area: link;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  align-self: start;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+@media (max-width: 720px) {
+  #status-timeline article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "date link" "detail detail";
+    align-items: center;
+  }
+}

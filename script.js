@@ -265,12 +265,11 @@ function renderPortfolioState(state){
       meta.append(stateBadge,sep,evidence);
       if(item.note){const note=document.createElement("small");note.textContent=localText(item.note);meta.append(document.createElement("br"),note);}
       body.append(type,title,meta);
-      const badge=document.createElement("span");badge.className="badge";badge.textContent=localText(item.evidenceType);
       if(item.href){
         const link=document.createElement("a");link.className="milestone-link";link.href=item.href;link.textContent="↗";link.setAttribute("aria-label",`${localText("Open evidence for")} ${localText(item.label)}`);
         if(isExternalHref(item.href)){link.target="_blank";link.rel="noopener";}
-        article.append(time,body,badge,link);
-      }else article.append(time,body,badge);
+        article.append(time,body,link);
+      }else article.append(time,body);
       timeline.append(article);
     }
   }
