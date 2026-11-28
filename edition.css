@@ -3,7 +3,7 @@
   html[data-theme="lab"] { --bg:#101722; --panel:#192332; --ink:#edf3ff; --line:#394962; --muted:#bdc9dc; --accent:#abc8ff; }
   .topbar { border-bottom:1px solid var(--line); }
   .brand b { border-radius:8px; padding:8px; background:var(--ink); color:var(--bg); }
-  main .hero { position:relative; isolation:isolate; margin-block:clamp(18px,4vw,48px); padding:clamp(18px,4vw,58px); border-radius:24px; background:radial-gradient(ellipse at 90% 0%,#324b72,transparent 58%),#172737; color:#f6f8ff; --panel:#23364a; --line:#51667c; --ink:#f4f7fc; --bg:#172737; --accent:#b6d4ff; --muted:#c6d3df; }
+  main .hero { position:relative; isolation:isolate; margin-block:clamp(18px,4vw,48px); padding:clamp(18px,4vw,58px); border-radius:24px; background:radial-gradient(ellipse at 90% 0%,#324b72,transparent 58%),#172737; color:#f6f8ff; --signal:#8fe1bf; --panel:#23364a; --line:#51667c; --ink:#f4f7fc; --bg:#172737; --accent:#b6d4ff; --muted:#c6d3df; }
   .hero h1,.section-head h2,.selected-highlights h2,.current-status-panel>header h2 { font-family:system-ui,sans-serif; font-weight:620; letter-spacing:-.05em; }
   .hero h1 { font-size:clamp(2.3rem,5.5vw,5.7rem); }
   .hero-copy .lede { font-family:system-ui,sans-serif; color:#e0e8f3; }
