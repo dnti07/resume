@@ -106,8 +106,8 @@ async function assert(name,condition,details={}){
   await assert("hero communicates software data electronics",heroText.includes("Software")||heroText.includes("SOFTWARE"),{heroText:heroText.slice(0,400)});
   const academicText=await page.locator("#academic-path").innerText();
   await assert("academic pathway labels remain precise",academicText.includes("QUALIFIER PATHWAY")&&academicText.includes("PLANNED")&&academicText.includes("PORTAL EVIDENCE")&&academicText.includes("SELF-REPORTED"),{academicText:academicText.slice(0,1200)});
-  await assert("selected work contains five anchors",(await page.locator("#selected-work .highlight-card").count())===5,{count:await page.locator("#selected-work .highlight-card").count()});
-  await assert("project case studies exist",(await page.locator("#work .case-study-detail").count())===2,{count:await page.locator("#work .case-study-detail").count()});
+  await assert("selected work contains six anchors including Errata Health",(await page.locator("#selected-work .highlight-card").count())===6&&(await page.locator('#selected-work .highlight-card[href="#project-errata"]').count())===1,{count:await page.locator("#selected-work .highlight-card").count()});
+  await assert("three project case studies exist including Errata Health",(await page.locator("#work .case-study-detail").count())===3&&(await page.locator("#project-errata .case-study-detail").count())===1,{count:await page.locator("#work .case-study-detail").count()});
   await assert("project roles are explicit",(await page.locator('#project-halim dt').allTextContents()).includes("ROLE")&&(await page.locator('#project-study dt').allTextContents()).includes("ROLE"));
   await assert("project states are populated",state.projects.halim.status==="PROTOTYPE"&&state.projects.studysync.status==="OPEN SOURCE",{halim:state.projects.halim.status,studysync:state.projects.studysync.status});
   await assert("project lifecycle transitions are centralized",Object.values(state.projects).every(item=>item.transitionModel==="project"&&state.transitionModels.project?.[item.status]),{projects:state.projects,model:state.transitionModels.project});
