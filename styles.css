@@ -1570,3 +1570,12 @@ html[lang="ja"] :is(.section-head h2+p,.micro,.badge,.record-type,.course-status
 }
 
 .secondary-skills i { display:inline-block; margin-inline-end:.65em; }
+
+@media (min-width: 761px) {
+  .highlight-grid .atlas-highlight { grid-column: span 2; }
+  .atlas-highlight p { max-width: 52ch; }
+}
+#project-atlas .case-links { flex-wrap: wrap; }
+@media (min-width: 1281px) {
+  .highlight-card:nth-child(6), .highlight-card:nth-child(7) { grid-column: span 3; }
+}

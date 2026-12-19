@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "SEP 2026",
+  "asOf": "DEC 2026",
   "validityWindow": "SEP 2026 → SEP 2027",
   "profile": {
     "stage": "CLASS 12 · PCM",
@@ -170,6 +170,29 @@
       ],
       "role": "Builder / developer",
       "transitionModel": "project"
+    },
+    "atlas": {
+      "id": "atlas",
+      "category": "PROJECT",
+      "label": "ATLAS",
+      "status": "OPEN SOURCE",
+      "statusDate": "19 DEC 2026",
+      "evidence": {
+        "type": "PUBLIC SOURCE",
+        "href": "https://github.com/dnti07/atlas-observatory",
+        "label": "ATLAS observatory and repository"
+      },
+      "history": [
+        {
+          "status": "OPEN SOURCE",
+          "date": "19 DEC 2026",
+          "sortKey": 20261219,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Published ATLAS with comparisons, source-linked data and a historical archive."
+        }
+      ],
+      "role": "Founder and product lead. AI-assisted development and writing.",
+      "transitionModel": "project"
     }
   },
   "research": {
@@ -284,6 +307,12 @@
       "sortKey": 20260920.9,
       "title": "FINAL PRODUCTION PASS",
       "text": "Final production pass completed: centralized state presentation, IITM qualifier/activity distinction, international and language wording, runtime placeholder checks, project/research transition readiness, and production QA were tightened without changing the visual identity."
+    },
+    {
+      "date": "19 DEC 2026",
+      "sortKey": 20261219,
+      "title": "ATLAS · CONNECTED WORLD",
+      "text": "Added the observatory, project report and updated two-page résumé."
     }
   ],
   "lastVerified": "20 SEP 2026",

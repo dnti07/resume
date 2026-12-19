@@ -371,6 +371,7 @@ const index=[
 {label:"Credentials",meta:"ISSUER RECORDS / NASA / Google / Google Cloud",href:"#credentials"},
 {label:"Résumé",meta:"COMPRESSED RECORD / PDF",href:"#resume"},
 {label:"Contact",meta:"EMAIL / LinkedIn / GitHub / ORCID",href:"#contact"},
+{label:"ATLAS · Connected World",meta:"PROJECT / interactive globe / world data / history",href:"#project-atlas"},
 {label:"Halim Nexus AI",meta:"PROJECT / Python / AI / SQLite / Twilio",href:"#work"},
 {label:"StudySyncEngine",meta:"PROJECT / OCR / local automation / privacy",href:"#work"},
 {label:"AI-Assisted Healthcare Systems",meta:"RESEARCH / status history / methodology / Zenodo",href:"#research"},

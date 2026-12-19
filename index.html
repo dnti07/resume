@@ -170,9 +170,15 @@
   <header>
     <p data-i18n="highlights.kicker">30-SECOND REVIEW / SELECTED EVIDENCE</p>
     <h2 id="highlights-title" data-i18n="highlights.title">Selected work</h2>
-    <span data-i18n="highlights.intro">Six projects and learning milestones to explore. Each links to a fuller account and supporting evidence.</span>
+    <span data-i18n="highlights.intro">Seven projects and milestones, each linked to its evidence.</span>
   </header>
   <div class="highlight-grid">
+    <a href="#project-atlas" class="highlight-card atlas-highlight">
+      <span class="highlight-type"><span data-i18n="atlas.type">DATA VISUALISATION</span> · <b data-state-status="projects.atlas.status">OPEN SOURCE</b></span>
+      <h3>ATLAS · Connected World</h3>
+      <p data-i18n="atlas.lead">How did internet use change in India and Brazil? Explore 32 indicators across 217 economies, compare years and download a chart with its source.</p>
+      <span class="highlight-proof" data-i18n="atlas.proof">PUBLIC SOURCE · EV-PROJECT-004</span><b data-i18n="highlights.open">Inspect work ↗</b>
+    </a>
     <a href="#project-errata" class="highlight-card">
       <span class="highlight-type">RESEARCH ENGINEERING · v0.2.0</span>
       <h3>Errata Health</h3>
@@ -375,6 +381,30 @@
 <section class="indexed" id="work">
   <header class="section-head"><p>05 / BUILD</p><h2 data-i18n="work.title">Project case files</h2><p data-i18n="work.intro">Projects are shown with the same things that matter in engineering: problem, architecture, decisions, limitations and evidence.</p></header>
   <div class="project-grid">
+    <article class="case" id="project-atlas" data-search="ATLAS Connected World globe India Then Now data geography World Bank visualisation Python D3 React history">
+      <div class="case-top"><span><span>Project / 04</span> · <time data-state="projects.atlas.statusDate" datetime="2026-12-19">19 DEC 2026</time></span><span class="badge" data-state-status="projects.atlas.status">OPEN SOURCE</span></div>
+      <h3>ATLAS · Connected World</h3><p class="sub" data-i18n="atlas.sub">An independent, open-source observatory of global change</p>
+      <dl>
+        <div><dt data-i18n="case.role">ROLE</dt><dd data-state="projects.atlas.role">Founder and product lead. AI-assisted development and writing.</dd></div>
+        <div><dt data-i18n="case.problem">PROBLEM</dt><dd data-i18n="atlas.problem">How can someone compare countries over time and still check what the numbers mean?</dd></div>
+        <div><dt data-i18n="case.system">SYSTEM</dt><dd data-i18n="atlas.system">An interactive globe, nine data stories and a historical reading room. Then &amp; Now replays annual data for up to four places and exports a chart or CSV.</dd></div>
+        <div><dt data-i18n="case.stack">STACK</dt><dd>Next.js · React · TypeScript · D3 · Python · FastAPI · PostgreSQL / PostGIS</dd></div>
+        <div><dt data-i18n="case.limits">LIMITS</dt><dd data-i18n="atlas.limits">Coverage varies by year. The visualisations flag 24 unusual research spending values while preserving the original downloads.</dd></div>
+      </dl>
+      <details class="case-study-detail"><summary data-i18n="atlas.detail">Why I built it and how to check it</summary>
+        <div class="case-study-body">
+          <div class="case-study-block"><span data-i18n="atlas.why">HOW IT STARTED</span><p data-i18n="atlas.reason">I started it just because I felt like it. I had nothing particular in mind. One question led to another, and I wanted to follow those questions on the same map.</p></div>
+          <div class="case-study-block"><span data-i18n="atlas.review">DATA REVIEW</span><p data-i18n="atlas.check">The 18 December 2026 snapshot contains 278,250 observations from the World Bank’s World Development Indicators. Zero and missing years remain distinct.</p></div>
+        </div>
+      </details>
+      <div class="case-links">
+        <a href="https://dnti07.github.io/atlas-observatory/" target="_blank" rel="noopener" data-i18n="atlas.visit">Open ATLAS ↗</a>
+        <a href="https://dnti07.github.io/atlas-observatory/#Change" target="_blank" rel="noopener" data-i18n="atlas.try">Compare years ↗</a>
+        <a href="https://github.com/dnti07/atlas-observatory/blob/main/docs/project-report.md" target="_blank" rel="noopener" data-i18n="atlas.report">Founder’s report ↗</a>
+        <a href="https://github.com/dnti07/atlas-observatory" target="_blank" rel="noopener" data-i18n="atlas.code">Source code ↗</a>
+        <a class="evidence-ref" href="#ev-project-004"><span>EV-PROJECT-004</span><b data-i18n="evidence.jump">Evidence ↓</b></a>
+      </div>
+    </article>
     <article class="case" id="project-errata" data-search="Errata Health Python FastAPI SQLite React TypeScript TF-IDF BM25 healthcare verification human factors research">
       <div class="case-top"><span>PROJECT / 03 · <time datetime="2026-12-14">14 Dec 2026</time></span><span class="badge">RESEARCH PROTOTYPE · v0.2.0</span></div>
       <h3>Errata Health</h3><p class="sub">Human verification of AI-assisted healthcare documentation</p>
@@ -589,6 +619,7 @@
     <div class="ev" id="ev-project-001" tabindex="-1"><span>EV-PROJECT-001 · Halim Nexus AI</span><span>GitHub</span><span class="badge">PUBLIC SOURCE</span><a href="https://github.com/dnti07/halim-nexus-ai" target="_blank" rel="noopener" aria-label="Open EV-PROJECT-001 Halim Nexus AI repository">↗</a></div>
     <div class="ev" id="ev-project-002" tabindex="-1"><span>EV-PROJECT-002 · StudySyncEngine</span><span>GitHub</span><span class="badge">PUBLIC SOURCE</span><a href="https://github.com/dnti07/study-sync-engine" target="_blank" rel="noopener" aria-label="Open EV-PROJECT-002 StudySyncEngine repository">↗</a></div>
     <div class="ev" id="ev-project-003" tabindex="-1"><span>EV-PROJECT-003 · Errata Health research prototype</span><span>GitHub / public blueprint</span><span class="badge">PUBLIC SOURCE</span><a href="https://github.com/dnti07/errata-health" target="_blank" rel="noopener" aria-label="Open Errata Health repository">↗</a></div>
+    <div class="ev" id="ev-project-004" tabindex="-1"><span>EV-PROJECT-004 · <span data-i18n="atlas.evidence">ATLAS · global data observatory</span></span><span data-i18n="atlas.source">GitHub / data catalogue</span><span class="badge">PUBLIC SOURCE</span><a href="https://dnti07.github.io/atlas-observatory/#Data" target="_blank" rel="noopener" aria-label="Open the ATLAS source catalogue">↗</a></div>
     <div class="ev" id="ev-vol-001" tabindex="-1"><span>EV-VOL-001 · DPG Dialogues volunteer</span><span data-i18n="evidence.supplied">Supplied certificate</span><span class="badge">SUPPLIED DOCUMENT</span><a href="https://drive.google.com/drive/folders/12aAikuXd11n5SXsb4QIA9CFeLIgerw-9" target="_blank" rel="noopener" aria-label="Open EV-VOL-001 DPG evidence folder">↗</a></div>
     <div class="ev" id="ev-cert-001-005" tabindex="-1"><span>EV-CERT-001..005 · Learning credentials</span><span>Credly / issuer records</span><span class="badge">ISSUER RECORD</span><a href="#credentials" aria-label="Open credential cards for EV-CERT-001 through EV-CERT-005">↓</a></div>
     <div class="ev" id="ev-profile-001" tabindex="-1"><span>EV-PROFILE-001 · Research identity</span><span>ORCID</span><span class="badge">PUBLIC SOURCE</span><a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener" aria-label="Open EV-PROFILE-001 ORCID profile">↗</a></div>
@@ -627,7 +658,7 @@
 
 <section class="indexed resume defer-render" id="resume">
   <header class="section-head"><p>17 / RÉSUMÉ</p><h2 data-i18n="resume.title">Compressed record, expanded here</h2><p data-i18n="resume.text">The résumé is the short version. This site carries the context, evidence, limits and learning behind it.</p></header>
-  <div class="actions"><a class="btn primary" href="Mohammad-Hammad-Faridi-Resume.pdf" target="_blank" rel="noopener" data-i18n="resume.current">Résumé with Errata Health (PDF)</a><a class="btn" href="Mohammad-Hammad-Faridi-Resume-Previous.pdf" target="_blank" rel="noopener" data-i18n="resume.previous">Previous résumé (PDF)</a><a class="btn" href="https://drive.google.com/drive/folders/1lfIN70JK2dh4F601bA2VX2e68HeRbT9U" target="_blank" rel="noopener" data-i18n="resume.files">Résumé files</a><button class="btn" id="print" data-i18n="resume.print">Print profile</button></div>
+  <div class="actions"><a class="btn primary" href="Mohammad-Hammad-Faridi-Resume.pdf" target="_blank" rel="noopener" data-i18n="resume.current">Current résumé · ATLAS &amp; Errata Health (PDF)</a><a class="btn" href="Mohammad-Hammad-Faridi-Resume-Previous.pdf" target="_blank" rel="noopener" data-i18n="resume.previous">Previous résumé (PDF)</a><a class="btn" href="https://drive.google.com/drive/folders/1lfIN70JK2dh4F601bA2VX2e68HeRbT9U" target="_blank" rel="noopener" data-i18n="resume.files">Résumé files</a><button class="btn" id="print" data-i18n="resume.print">Print profile</button></div>
 </section>
 </main>
 
