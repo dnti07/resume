@@ -176,7 +176,7 @@
       "category": "PROJECT",
       "label": "ATLAS",
       "status": "OPEN SOURCE",
-      "statusDate": "19 DEC 2026",
+      "statusDate": "20 DEC 2026",
       "evidence": {
         "type": "PUBLIC SOURCE",
         "href": "https://github.com/dnti07/atlas-observatory",
@@ -189,6 +189,13 @@
           "sortKey": 20261219,
           "evidenceType": "PUBLIC SOURCE",
           "note": "Published ATLAS with comparisons, source-linked data and a historical archive."
+        },
+        {
+          "status": "OPEN SOURCE",
+          "date": "20 DEC 2026",
+          "sortKey": 20261220,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Released printable country portraits, a searchable index and four globe layers with a year slider."
         }
       ],
       "role": "Founder and product lead. AI-assisted development and writing.",
@@ -313,6 +320,12 @@
       "sortKey": 20261219,
       "title": "ATLAS · CONNECTED WORLD",
       "text": "Added the observatory, project report and updated two-page résumé."
+    },
+    {
+      "date": "20 DEC 2026",
+      "sortKey": 20261220,
+      "title": "ATLAS · COUNTRY PORTRAITS",
+      "text": "Released printable country portraits, a searchable index and four globe layers with a year slider."
     }
   ],
   "lastVerified": "20 SEP 2026",

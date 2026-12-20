@@ -1066,17 +1066,19 @@
     "Added the observatory, project report and updated two-page résumé.": "観測サイト、制作レポート、改訂版の履歴書（2ページ）を追加。",
     "Open the ATLAS source catalogue": "ATLAS の出典一覧を開く",
     "Project / 04": "プロジェクト / 04",
-    "PROJECT / interactive globe / world data / history": "プロジェクト / 地球儀 / 世界のデータ / 歴史"
+    "PROJECT / interactive globe / world data / history": "プロジェクト / 地球儀 / 世界のデータ / 歴史",
+    "Released printable country portraits, a searchable index and four globe layers with a year slider.": "印刷用の国別ポートレート、検索機能、年を選べる地球儀の4つの表示を公開しました。",
+    "ATLAS · COUNTRY PORTRAITS": "ATLAS · 国別ポートレート"
   },
   "skills.openScience": "オープンサイエンス",
   "skills.googleAI": "Google の AI 講座",
   "skills.kubernetes": "Kubernetes と Google Kubernetes Engine",
   "skills.cloudNetworking": "Google Cloud のネットワーク構築",
   "atlas.type": "データ可視化",
-  "atlas.lead": "インドとブラジルでインターネットの利用はどう変わったか。217の国・地域の32指標を調べ、年ごとに比較し、出典付きのグラフを保存できます。",
+  "atlas.lead": "2000年から2022年にかけて、インドはどう変わったのか。217の国・地域の32指標を調べ、4つの時系列と出典を添えた地図を作れます。",
   "atlas.sub": "世界の変化を探る独立したオープンソースの観測サイト",
   "atlas.problem": "国ごとの変化を時系列で比較しながら、数値の意味をどう確かめられるか。",
-  "atlas.system": "地球儀、9本のデータ解説、歴史資料の閲覧室を用意。Then & Now では最大4地域の年次データを再生し、グラフやCSVを保存できます。",
+  "atlas.system": "4つの指標の推移を表示する地球儀、9本のデータ解説、検索できる歴史資料を収録。最大4か所を比較し、グラフやCSV、2,000 × 2,500ピクセルの地図を保存できます。",
   "atlas.limits": "収録範囲は年によって異なります。研究開発費の異常値24件は図から除外し、元のダウンロードデータに残しています。",
   "atlas.detail": "制作のきっかけとデータの検証方法",
   "atlas.reason": "作ってみたかったから始めました。最初は具体的な目的はありませんでした。一つの疑問から次の疑問が生まれ、同じ地図の上で追いかけたいと思いました。",
@@ -1089,5 +1091,6 @@
   "atlas.source": "GitHub / データカタログ",
   "atlas.why": "始まり",
   "atlas.review": "データ検証",
-  "atlas.proof": "公開資料 · EV-PROJECT-004"
+  "atlas.proof": "公開資料 · EV-PROJECT-004",
+  "atlas.portraits": "国別ポートレート ↗"
 }
