@@ -130,11 +130,11 @@
       "category": "PROJECT",
       "label": "Halim Nexus AI",
       "status": "PROTOTYPE",
-      "statusDate": "MAY 2026",
+      "statusDate": "DEC 2026",
       "evidence": {
         "type": "PUBLIC SOURCE",
         "href": "https://github.com/dnti07/halim-nexus-ai",
-        "label": "Public repository + live Streamlit app"
+        "label": "Public repository and browser classroom"
       },
       "history": [
         {
@@ -143,6 +143,13 @@
           "sortKey": 20260500,
           "evidenceType": "PUBLIC SOURCE",
           "note": "Public repository and live application available."
+        },
+        {
+          "status": "PROTOTYPE",
+          "date": "DEC 2026",
+          "sortKey": 20261221,
+          "evidenceType": "PUBLIC SOURCE",
+          "note": "Version 3 adds the on-device tutor, checked practice, role-restricted register and guardian reports."
         }
       ],
       "role": "Builder / developer",

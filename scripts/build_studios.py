@@ -24,6 +24,9 @@ def build(slug, title, repo, web):
     copyfile(folder / "docs/preview.jpg", OUT / (slug + ".jpg"))
     if web:
         source = folder / web
+        if slug == "halim":
+            # This module runs in its own Worker. Keep it out of the page bundle.
+            copyfile(source / "brain.js", OUT / "brain.js")
         html = (source / "index.html").read_text(encoding="utf8")
         scripts = re.findall(r'<script src="([a-z]+.js)"></script>', html)
         html = re.sub(r'<script src="[a-z]+.js"></script>', "", html)

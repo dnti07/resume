@@ -70,7 +70,7 @@
         "name":"Halim Nexus AI",
         "author":{"@id":"https://dnti07.github.io/resume/#person"},
         "codeRepository":"https://github.com/dnti07/halim-nexus-ai",
-        "url":"https://halimai.streamlit.app/",
+        "url":"https://dnti07.github.io/resume/studio/halim.html",
         "programmingLanguage":"Python"
       },
       {
@@ -188,7 +188,7 @@
     <a href="#project-halim" class="highlight-card">
       <span class="highlight-type">BUILD · <b data-state-status="projects.halim.status">Verified record</b></span>
       <h3>Halim Nexus AI</h3>
-      <p data-i18n="selected.halim">Role-based educational software using Python, SQLite, Gemini-assisted evaluation and notification pathways.</p>
+      <p data-i18n="selected.halim">An on-device tutor with worked examples, checked practice and a private Python classroom.</p>
       <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-001</span><b data-i18n="highlights.open">Inspect work ↗</b>
     </a>
     <a href="#project-study" class="highlight-card">
@@ -380,7 +380,7 @@
 
 <section class="indexed" id="work">
   <header class="section-head"><p>05 / BUILD</p><h2 data-i18n="work.title">Project case files</h2><p data-i18n="work.intro">Projects are shown with the same things that matter in engineering: problem, architecture, decisions, limitations and evidence.</p></header>
-  <div class="case-links"><a href="studio/index.html" data-i18n="studio.all">Explore four projects · Version 2 ↗</a></div>
+  <div class="case-links"><a href="studio/index.html" data-i18n="studio.all">Explore four projects ↗</a></div>
   <div class="project-grid">
     <article class="case" id="project-atlas" data-search="ATLAS Connected World globe India Then Now country portraits prints data geography World Bank visualisation Python D3 React history">
       <div class="case-top"><span><span>Project / 04</span> · <time data-state="projects.atlas.statusDate" datetime="2026-12-20">20 DEC 2026</time></span><span class="badge" data-state-status="projects.atlas.status">OPEN SOURCE</span></div>
@@ -414,32 +414,32 @@
       <details class="case-study-detail"><summary>Inspect research method and project evidence</summary><div class="case-study-body"><div class="case-study-block"><span>RESEARCH QUESTION</span><p>Does contextual source assistance improve human error detection without increasing false flags or review time? A future controlled study is needed.</p></div><div class="case-links"><a href="#research-healthcare">Earlier healthcare review ↓</a><a href="https://github.com/dnti07/errata-health/blob/main/docs/engineering-tests.md" target="_blank" rel="noopener">Test report ↗</a><a href="https://dnti07.github.io/errata-health/study.html" target="_blank" rel="noopener">Timed study ↗</a></div></div></details>
       <div class="case-links"><a href="https://github.com/dnti07/errata-health" target="_blank" rel="noopener">Repository ↗</a><a href="https://dnti07.github.io/errata-health/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://dnti07.github.io/errata-health/ERRATA_HEALTH_MASTER_BLUEPRINT.pdf" target="_blank" rel="noopener">Blueprint PDF ↗</a><a class="evidence-ref" href="#ev-project-003"><span>EV-PROJECT-003</span><b data-i18n="evidence.jump">Evidence ↓</b></a></div>
     </article>
-    <article class="case" id="project-halim" data-search="Halim Nexus AI Python Streamlit SQLite Gemini Twilio">
+    <article class="case" id="project-halim" data-search="Halim Nexus AI Python Streamlit SQLite Qwen Gemini Twilio">
       <div class="case-top"><span>PROJECT / 01 · <time data-state="projects.halim.statusDate">Verified record</time></span><span class="badge" data-state-status="projects.halim.status">Verified record</span></div><h3>Halim Nexus AI</h3><p class="sub" data-i18n="halim.sub">Educational software system</p>
-      <dl><div><dt data-i18n="case.role">ROLE</dt><dd data-state="projects.halim.role">Project role</dd></div><div><dt data-i18n="case.problem">PROBLEM</dt><dd data-i18n="halim.problem">Reduce friction across student, instructor and guardian workflows while keeping roles separated.</dd></div><div><dt data-i18n="case.system">SYSTEM</dt><dd data-i18n="halim.system">Role-based workspaces, local relational persistence, AI-assisted evaluation and notification pathways.</dd></div><div><dt data-i18n="case.stack">STACK</dt><dd>Python · Streamlit · SQLite3 · Google GenAI SDK · Gemini · Twilio</dd></div><div><dt data-i18n="case.learned">WHAT I LEARNED</dt><dd data-i18n="halim.learned">A feature is only one layer; role boundaries, persistence, notification failures and data flow shape the system around it.</dd></div></dl>
+      <dl><div><dt data-i18n="case.role">ROLE</dt><dd data-state="projects.halim.role">Project role</dd></div><div><dt data-i18n="case.problem">PROBLEM</dt><dd data-i18n="halim.problem">Reduce friction across student, instructor and guardian workflows while keeping roles separated.</dd></div><div><dt data-i18n="case.system">SYSTEM</dt><dd data-i18n="halim.system">Students practise, teachers assign work and guardians can read individual reports. The private edition stores the register in SQLite.</dd></div><div><dt data-i18n="case.stack">STACK</dt><dd>Python · Streamlit · SQLite · Transformers.js · Qwen · Gemini · Twilio</dd></div><div><dt data-i18n="case.learned">WHAT I LEARNED</dt><dd data-i18n="halim.learned">A feature is only one layer; role boundaries, persistence, notification failures and data flow shape the system around it.</dd></div></dl>
       <details class="case-study-detail">
         <summary data-i18n="case.open">Inspect architecture + source map</summary>
         <div class="case-study-body">
-          <div class="case-study-block"><span>AI ROLE</span><p data-i18n="halim.case.ai">The Google GenAI layer is used for academic evaluation/tutoring and weakness tracking; it is one component inside a broader role, persistence and notification system.</p></div>
+          <div class="case-study-block"><span>AI ROLE</span><p data-i18n="halim.case.ai">Qwen answers questions on the learner’s device. A separate answer key grades each quiz. Recent mistakes guide the next practice suggestion. Gemini is optional.</p></div>
           <div class="architecture-panel source-mapped">
-            <div class="architecture-head"><span>HALIM / SOURCE-MAPPED ARCHITECTURE</span><small>PUBLIC REPOSITORY · MAY 2026</small></div>
+            <div class="architecture-head"><span>HALIM / SOURCE-MAPPED ARCHITECTURE</span><small>VERSION 3 · DEC 2026</small></div>
             <div class="source-flow" aria-label="Halim Nexus AI architecture mapped to public source files">
               <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/database/storage/db_manager.py" target="_blank" rel="noopener"><b>SQLite persistence</b><small>database/storage/db_manager.py</small></a>
               <i>→</i>
               <a href="https://github.com/dnti07/halim-nexus-ai/tree/main/app/dashboards" target="_blank" rel="noopener"><b>Role workspaces</b><small>app/dashboards/</small></a>
               <i>→</i>
-              <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/core/ai_engine/ai_tutor.py" target="_blank" rel="noopener"><b>Gemini tutor</b><small>core/ai_engine/ai_tutor.py</small></a>
+              <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/web/brain.js" target="_blank" rel="noopener"><b>Device tutor</b><small>web/brain.js</small></a>
               <i>→</i>
-              <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/core/analytics/weakness_detector.py" target="_blank" rel="noopener"><b>Weakness detection</b><small>core/analytics/weakness_detector.py</small></a>
+              <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/web/tutor.js" target="_blank" rel="noopener"><b>Weakness detection</b><small>web/tutor.js</small></a>
               <i>→</i>
               <a href="https://github.com/dnti07/halim-nexus-ai/blob/main/app/dashboards/notifier.py" target="_blank" rel="noopener"><b>Notification path</b><small>app/dashboards/notifier.py</small></a>
             </div>
-            <p class="authenticity-note" data-i18n="halim.evidenceNote">The public repository currently contains no committed UI screenshot assets. This diagram links directly to the implementation files, and the live Streamlit app is linked below. No synthetic screenshot is presented as evidence.</p>
+            <p class="authenticity-note" data-i18n="halim.evidenceNote">The links above open the implementation. The repository includes screenshots from the working classroom and automated tests.</p>
           </div>
-          <div class="case-study-grid"><p><b>DECISION</b><span data-i18n="halim.case.decision">SQLite keeps the prototype relational and local; workspaces isolate Student, Instructor and Guardian views.</span></p><p><b>DEPENDENCIES</b><span data-i18n="halim.case.dependencies">Gemini and Twilio require configured external credentials/services; Twilio trial accounts restrict outbound SMS to verified numbers.</span></p><p><b>STATUS / LIMIT</b><span data-i18n="halim.case.limit">Prototype. The public repository demonstrates architecture and implementation; it is not presented here as a production-ready institutional platform.</span></p></div>
+          <div class="case-study-grid"><p><b>DECISION</b><span data-i18n="halim.case.decision">The browser desk works independently. Python checks access codes before returning a private report.</span></p><p><b>DEPENDENCIES</b><span data-i18n="halim.case.dependencies">Device AI needs an optional model download. Gemini, email and SMS require separate server credentials.</span></p><p><b>STATUS / LIMIT</b><span data-i18n="halim.case.limit">Prototype. The public repository demonstrates architecture and implementation; it is not presented here as a production-ready institutional platform.</span></p></div>
         </div>
       </details>
-      <div class="case-links"><a href="studio/halim.html" data-i18n="studio.open">Try Version 2 ↗</a><a href="https://github.com/dnti07/halim-nexus-ai/tree/v1-original" target="_blank" rel="noopener" data-i18n="studio.first">Version 1 ↗</a><a href="https://github.com/dnti07/halim-nexus-ai" target="_blank" rel="noopener">Repository ↗</a><a href="https://halimai.streamlit.app/" target="_blank" rel="noopener" data-i18n="studio.classic">Classic app ↗</a><a class="evidence-ref" href="#ev-project-001"><span>EV-PROJECT-001</span><b data-i18n="evidence.jump">Evidence ↓</b></a></div>
+      <div class="case-links"><a href="studio/halim.html#tutor" data-i18n="studio.halim">Try Version 3 ↗</a><a href="https://github.com/dnti07/halim-nexus-ai/tree/v1-original" target="_blank" rel="noopener" data-i18n="studio.first">Version 1 ↗</a><a href="https://github.com/dnti07/halim-nexus-ai" target="_blank" rel="noopener">Repository ↗</a><a href="https://github.com/dnti07/halim-nexus-ai/tree/v2-original" target="_blank" rel="noopener" data-i18n="studio.classic">Version 2 ↗</a><a class="evidence-ref" href="#ev-project-001"><span>EV-PROJECT-001</span><b data-i18n="evidence.jump">Evidence ↓</b></a></div>
     </article>
     <article class="case" id="project-study" data-search="StudySyncEngine Python Tkinter Watchdog OCR local privacy">
       <div class="case-top"><span>PROJECT / 02 · <time data-state="projects.studysync.statusDate">Verified record</time></span><span class="badge" data-state-status="projects.studysync.status">Verified record</span></div><h3>StudySyncEngine</h3><p class="sub" data-i18n="study.sub">Local automation / academic workspace utility</p>
@@ -552,7 +552,7 @@
   </div>
   <div class="matrix evidence-matrix">
     <article><span>PROJECT EVIDENCE</span><small class="matrix-source">EV-PROJECT-001 · EV-PROJECT-002</small><a href="#project-halim">Python</a><a href="#project-halim">Streamlit</a><a href="#project-halim">SQLite</a><a href="#project-study">Tkinter</a><a href="#project-study">Watchdog</a><a href="#project-study">OCR</a></article>
-    <article><span>AI / DATA</span><small class="matrix-source">EV-PROJECT-001 · EV-EDU-001</small><a href="#project-halim">Google GenAI SDK</a><a href="#project-halim">Gemini</a><a href="#project-halim">AI-assisted evaluation</a><a href="#academic-path">Data science · active pathway</a></article>
+    <article><span>AI / DATA</span><small class="matrix-source">EV-PROJECT-001 · EV-EDU-001</small><a href="#project-halim">Transformers.js</a><a href="#project-halim">Gemini</a><a href="#project-halim">AI-assisted evaluation</a><a href="#academic-path">Data science · active pathway</a></article>
     <article><span>SYSTEMS</span><small class="matrix-source">EV-PROJECT-001 · EV-PROJECT-002</small><a href="#project-study">Event-driven architecture</a><a href="#project-study">Pub/sub workflow</a><a href="#project-halim">Relational persistence</a><a href="#project-study">Local processing</a></article>
     <article><span>ISSUER-BACKED LEARNING</span><small class="matrix-source">EV-CERT-001..005</small><a href="#cred-cloud-network" data-i18n="skills.cloudNetworking">Google Cloud networking</a><a href="#cred-kubernetes" data-i18n="skills.kubernetes">Kubernetes / GKE</a><a href="#cred-ai-pro" data-i18n="skills.googleAI">Google AI learning</a><a href="#cred-nasa" data-i18n="skills.openScience">Open science</a></article>
     <article><span>RESEARCH PRACTICE</span><small class="matrix-source">EV-RESEARCH-001 · EV-RESEARCH-002</small><a href="#research-healthcare">Literature synthesis</a><a href="#research-healthcare">Research writing</a><a href="#open-science">Open-science practice</a><a href="#research-metabasis">Concept development</a></article>
