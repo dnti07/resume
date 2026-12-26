@@ -19,7 +19,7 @@
   "quick.systems": "الأنظمة",
   "quick.evidence": "الأدلة",
   "quick.next": "التالي",
-  "highlights.kicker": "نظرة سريعة في 30 ثانية / أدلة مختارة",
+  "highlights.kicker": "مشاريع ومحطات",
   "highlights.title": "أعمال مختارة",
   "highlights.intro": "سبعة مشاريع ومحطات، لكل منها رابط إلى الأدلة الداعمة.",
   "highlights.build": "بناء",
@@ -31,7 +31,7 @@
   "highlights.path": "المسار الأكاديمي",
   "highlights.pathTitle": "أساس PCM ← مساران متوازيان: البيانات والهندسة",
   "highlights.pathText": "الصف الثاني عشر PCM، ومسار قبول نشط في علوم البيانات لدى IIT Madras، وخطة متوازية لدراسة بكالوريوس حضوري في الإلكترونيات/ECE/الميكاترونكس بالتزامن معه.",
-  "highlights.open": "عرض الحالة ↗",
+  "highlights.open": "عرض التفاصيل",
   "dpg.evidenceNote": "الأدلة العامة هنا تقتصر على صورة المجموعة المقدمة وشهادة التطوع الصادرة عن C4GT؛ ولا يتم استنتاج تفاعلات خاصة تتجاوز هذه المصادر.",
   "credentials.legendIssuer": "سجل الجهة المصدرة",
   "credentials.legendPublic": "رابط عام",
@@ -47,7 +47,7 @@
   "mode.lab": "داكن",
   "menu": "القائمة",
   "hero.kicker": "طالب · مطوّر · باحث",
-  "hero.lede": "أبني برمجيات مفيدة، وأستكشف البيانات والإلكترونيات واحتياجات من يستخدمون التقنية.",
+  "hero.lede": "أبني أدوات للتعلّم والبحث، من مُدرّس بالذكاء الاصطناعي يعمل على جهاز الطالب إلى أطلس تفاعلي للعالم.",
   "hero.trajectory": "البرمجيات × علوم البيانات × الإلكترونيات",
   "hero.class": "الصف الثاني عشر · فيزياء وكيمياء ورياضيات",
   "hero.base": "كانبور، الهند",
@@ -1089,7 +1089,12 @@
     "Campus desktop source and Windows build": "شيفرة حليم وإصدار ويندوز",
     "Desktop source and Windows build": "شيفرة تطبيق سطح المكتب وإصدار ويندوز",
     "PYTHON DESKTOP AND CODE GUIDES": "تطبيقات بايثون وشروح الشيفرة",
-    "Linked the Python editions of Halim and StudySync, added eleven code guides and updated the PDF résumé.": "أضفت روابط نسختي بايثون من حليم وStudySync وأحد عشر شرحًا للشيفرة وحدّثت السيرة بصيغة PDF."
+    "Linked the Python editions of Halim and StudySync, added eleven code guides and updated the PDF résumé.": "أضفت روابط نسختي بايثون من حليم وStudySync وأحد عشر شرحًا للشيفرة وحدّثت السيرة بصيغة PDF.",
+    "Previous project": "المشروع السابق",
+    "Next project": "المشروع التالي",
+    "Search · Ctrl K": "بحث · Ctrl K",
+    "INTERACTIVE PORTFOLIO": "ملف أعمال تفاعلي",
+    "The four project previews now open in a gallery with zoom, keyboard controls and direct links to the case studies.": "يمكن الآن فتح معاينات المشاريع الأربعة في معرض يتيح التكبير والتنقل بلوحة المفاتيح والوصول مباشرة إلى دراسات الحالة."
   },
   "skills.openScience": "العلوم المفتوحة",
   "skills.googleAI": "دورات الذكاء الاصطناعي من Google",
@@ -1146,5 +1151,9 @@
   "guide.10.question": "كيف نجمع وقت جلستين دراسيتين؟",
   "guide.10.answer": "في هذا التمرين، تزيل الدالة المسافات الزائدة وتوحّد حالة الحروف ليصبح لمدخلي الفيزياء المفتاح نفسه. تجمع الحلقة ٢٥ و١٠ فتصبح المدة ٣٥ دقيقة.",
   "guide.11.question": "من أين تأتي حالة المشروع؟",
-  "guide.11.answer": "يشير الحقل projects.halim.status إلى قيمة في سجل JSON واحد. تعرض السيرة القيمة نفسها في بطاقة المشروع وفي ملخص الحالة."
+  "guide.11.answer": "يشير الحقل projects.halim.status إلى قيمة في سجل JSON واحد. تعرض السيرة القيمة نفسها في بطاقة المشروع وفي ملخص الحالة.",
+  "hero.explore": "استكشف أعمالي",
+  "folio.expand": "تكبير المعاينة",
+  "folio.zoom": "تكبير الصورة",
+  "social.email": "البريد الإلكتروني"
 }

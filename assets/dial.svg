@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#dca666" stop-opacity=".44"/>
+      <stop offset=".35" stop-color="#ffdd95"/>
+      <stop offset=".76" stop-color="#92663a" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#efc483"/>
+    </linearGradient>
+    <path id="spark" d="M0 -14Q1 -1 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -1 0 -14" fill="#ecc587"/>
+    <g id="pole" stroke="url(#brass)">
+      <path d="M0-285v61M-7-266H7" stroke-width=".9"/>
+      <circle cy="-266" r="4"/>
+    </g>
+    <g id="drift" fill="#efcb84">
+      <circle cx="-220" cy="-133" r="1.6"/><circle cx="-198" cy="-128" r=".7"/><circle cx="-265" cy="-75" r=".9"/>
+      <circle cx="-142" cy="-184" r="1"/><circle cx="-195" cy="-70" r="1.1"/><circle cx="-236" cy="-193" r=".85"/>
+      <circle cx="-234" cy="-98" r=".74"/><circle cx="-210" cy="-58" r=".9"/><circle cx="-210" cy="-160" r=".88"/>
+      <circle cx="-177" cy="-173" r=".76"/><circle cx="-222" cy="-22" r=".85"/><circle cx="-239" cy="-164" r=".6"/>
+    </g>
+  </defs>
+  <g stroke="url(#brass)" stroke-width=".8">
+    <circle r="266" opacity=".44"/>
+    <circle r="251" stroke-width="6" pathLength="360" stroke-dasharray=".14 .86" opacity=".6"/>
+    <circle r="248" stroke-width="12" pathLength="360" stroke-dasharray=".22 9.78"/>
+    <circle r="240" opacity=".75"/>
+    <ellipse rx="200" ry="240" opacity=".68"/>
+    <ellipse rx="191" ry="232" stroke-dasharray="1 4"/>
+    <ellipse rx="193" ry="271" transform="rotate(37)" opacity=".57"/>
+    <ellipse rx="320" ry="156" transform="rotate(-32)" stroke-width="1"/>
+  </g>
+  <use href="#pole"/><use href="#pole" transform="rotate(90)"/><use href="#pole" transform="rotate(180)"/><use href="#pole" transform="rotate(-90)"/>
+  <use href="#drift"/><use href="#drift" transform="rotate(180)"/><use href="#drift" transform="rotate(90)"/><use href="#drift" transform="rotate(-90)"/>
+  <use href="#spark" transform="translate(218 -152) scale(1.35)"/>
+  <use href="#spark" transform="translate(-212 -100) scale(.68)"/>
+  <use href="#spark" transform="translate(-225 141)"/>
+  <use href="#spark" transform="translate(207 115) scale(.62)"/>
+  <g fill="#d9b377"><circle cx="0" cy="-266" r="3"/><circle cy="266" r="3"/><circle cx="266" r="2.4"/><circle cx="-266" r="2.4"/></g>
+</svg>

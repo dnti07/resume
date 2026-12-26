@@ -9,7 +9,7 @@ const readPreference=(key,fallback)=>{try{return localStorage.getItem(key)||fall
 const savePreference=(key,value)=>{try{localStorage.setItem(key,value);}catch{/* Storage may be disabled. */}};
 const savedLanguage=readPreference("mhf-lang","en");
 let lang="en";
-let theme=readPreference("mhf-theme","home");
+let theme=document.documentElement.dataset.theme;
 let languageRequest=0;
 const textSources=[];
 const attributeSources=[];
@@ -95,9 +95,9 @@ async function applyLang(next){
     if(typeof value==="string")el.textContent=localText(value);
   });
   localizeStatic();
-  const sectionLabel=document.getElementById("section-label");
-  const activeSection=document.getElementById(sectionLabel?.dataset.sectionId||"");
-  if(sectionLabel&&activeSection) sectionLabel.textContent=(activeSection.querySelector("h2,h1")?.textContent||activeSection.id).trim().toUpperCase().slice(0,34);
+  // Keep the document language, active record and open search in sync.
+  // Rendering again here translates dynamic labels without changing state.
+
   if(portfolioState)renderPortfolioState(portfolioState);
   else rerenderIitmLearning();
   if(document.getElementById("search-dialog")?.open)render(document.getElementById("search-input").value);
@@ -106,7 +106,7 @@ async function applyLang(next){
 
 function applyTheme(next){
   theme=next==="lab"?"lab":"home";
-  savePreference("mhf-theme",theme);
+  document.querySelector('meta[name="theme-color"]').content=theme==="lab"?"#100f0e":"#f8f4ea";
   document.documentElement.dataset.theme=theme;
   $("#theme").setAttribute("aria-pressed",String(theme==="lab"));
 }
@@ -347,7 +347,10 @@ if(skipLink){
   });
 }
 $$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{void applyLang(b.dataset.lang)}));
-$("#theme").addEventListener("click",()=>applyTheme(theme==="home"?"lab":"home"));
+$("#theme").addEventListener("click",()=>{
+  applyTheme(theme==="home"?"lab":"home");
+  savePreference("mhf-theme",theme);
+});
 $("#menu").addEventListener("click",()=>{
   const n=$("#mobile-nav"),open=!n.hidden;n.hidden=open;$("#menu").setAttribute("aria-expanded",String(!open));
 });
@@ -400,62 +403,3 @@ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 input.addEventListener("input",()=>render(input.value));
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{const registerSW=()=>navigator.serviceWorker.register("sw.js").catch(()=>{});if("requestIdleCallback" in window)requestIdleCallback(registerSW,{timeout:2500});else setTimeout(registerSW,1200);})}
-
-
-// Reference-led interaction layer: precise, restrained, keyboard-friendly.
-const desktopViewport=matchMedia("(min-width: 1051px)").matches;
-const progressBar=document.querySelector("#scroll-progress-bar");
-
-if(matchMedia("(min-width: 721px)").matches){
-  const onScroll=()=>{
-    const max=document.documentElement.scrollHeight-innerHeight;
-    const p=max>0?scrollY/max:0;
-    if(progressBar) progressBar.style.transform=`scaleX(${Math.min(1,Math.max(0,p))})`;
-  };
-  addEventListener("scroll",onScroll,{passive:true});
-  onScroll();
-}
-
-if(desktopViewport){
-  const sectionIndex=document.querySelector("#section-index");
-  const sectionLabel=document.querySelector("#section-label");
-  const navLinks=[...document.querySelectorAll(".desktop-nav a")];
-  const tracked=[...document.querySelectorAll("main section[id]")];
-  const sectionObserver=new IntersectionObserver(entries=>{
-    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-    if(!visible) return;
-    const sec=visible.target;
-    const pos=tracked.indexOf(sec);
-    const heading=sec.querySelector("h2,h1");
-    if(sectionIndex) sectionIndex.textContent=String(Math.max(0,pos)).padStart(2,"0");
-    if(sectionLabel){sectionLabel.dataset.sectionId=sec.id;sectionLabel.textContent=(heading?.textContent||sec.id||"SECTION").trim().toUpperCase().slice(0,34);}
-    navLinks.forEach(a=>{const active=a.getAttribute("href")==="#"+sec.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
-  },{rootMargin:"-20% 0px -55% 0px",threshold:[0,.2,.5,.8]});
-  tracked.forEach(s=>sectionObserver.observe(s));
-}
-
-const setupVisualEnhancements=()=>{
-  const fineDesktop=matchMedia("(min-width: 900px) and (pointer:fine) and (prefers-reduced-motion: no-preference)").matches;
-  if(!fineDesktop) return;
-  const revealTargets=[...document.querySelectorAll(".hero .profile-card,.indexed .section-head,.path-card,.identity article,.origin-grid article,.case,.research-card,.dpg-media,.media-card,.timeline article,.matrix article,.credential-grid article,.split,.thoughts p,.route,.question-index a,.project-archive")];
-  revealTargets.forEach(el=>el.classList.add("reveal"));
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add("is-visible");revealObserver.unobserve(e.target);}
-  }),{rootMargin:"0px 0px -8% 0px",threshold:.12});
-  revealTargets.forEach(el=>revealObserver.observe(el));
-
-  const spotlight=[...document.querySelectorAll(".path-card,.case,.research-card,.credential-grid article,.identity article,.media-card")];
-  spotlight.forEach(el=>{
-    el.dataset.spotlight="";
-    el.addEventListener("pointermove",e=>{
-      const r=el.getBoundingClientRect();
-      el.style.setProperty("--spot-x",((e.clientX-r.left)/r.width*100)+"%");
-      el.style.setProperty("--spot-y",((e.clientY-r.top)/r.height*100)+"%");
-    },{passive:true});
-  });
-  addEventListener("pointermove",e=>{
-    document.documentElement.style.setProperty("--mx",e.clientX+"px");
-    document.documentElement.style.setProperty("--my",e.clientY+"px");
-  },{passive:true});
-};
-if("requestIdleCallback" in window)requestIdleCallback(setupVisualEnhancements,{timeout:3000});else setTimeout(setupVisualEnhancements,1400);

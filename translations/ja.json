@@ -19,7 +19,7 @@
   "quick.systems": "システム",
   "quick.evidence": "証拠",
   "quick.next": "次へ",
-  "highlights.kicker": "30秒で見る主な活動と裏付け資料",
+  "highlights.kicker": "制作と歩み",
   "highlights.title": "主な活動",
   "highlights.intro": "7つのプロジェクトと節目を、それぞれの裏付け資料とともに紹介します。",
   "highlights.build": "制作",
@@ -31,7 +31,7 @@
   "highlights.path": "学習方向",
   "highlights.pathTitle": "PCMの基礎 → データと工学の並行トラック",
   "highlights.pathText": "高校12年相当のPCM、進行中のIIT Madrasデータサイエンス入学経路、そしてそれと並行して学ぶ予定の電子工学/ECE/メカトロニクスの対面学位。",
-  "highlights.open": "状況を確認 ↗",
+  "highlights.open": "詳細を見る",
   "dpg.evidenceNote": "ここで公開する証拠は、提供されたグループ写真とC4GT発行のボランティア証明書に限定し、それ以上の非公開のやり取りは推測しません。",
   "credentials.legendIssuer": "発行者記録",
   "credentials.legendPublic": "公開リンク",
@@ -47,7 +47,7 @@
   "mode.lab": "ダーク",
   "menu": "メニュー",
   "hero.kicker": "学生 · 開発者 · 研究者",
-  "hero.lede": "役立つソフトウェアを作りながら、データ、電子工学、そして技術を使う人々について学んでいます。",
+  "hero.lede": "学びと研究のためのツールを作っています。手元のパソコンで動くAI家庭教師から、世界を探索できる地図まで。",
   "hero.trajectory": "ソフトウェア × データサイエンス × 電子工学",
   "hero.class": "高校12年相当 · PCM",
   "hero.base": "インド・カーンプル",
@@ -1089,7 +1089,12 @@
     "Campus desktop source and Windows build": "Campus のソースと Windows ビルド",
     "Desktop source and Windows build": "デスクトップ版のソースと Windows ビルド",
     "PYTHON DESKTOP AND CODE GUIDES": "Python デスクトップ版とコード解説",
-    "Linked the Python editions of Halim and StudySync, added eleven code guides and updated the PDF résumé.": "Halim と StudySync の Python 版、11 件のコード解説を追加し、PDF 履歴書を更新しました。"
+    "Linked the Python editions of Halim and StudySync, added eleven code guides and updated the PDF résumé.": "Halim と StudySync の Python 版、11 件のコード解説を追加し、PDF 履歴書を更新しました。",
+    "Previous project": "前のプロジェクト",
+    "Next project": "次のプロジェクト",
+    "Search · Ctrl K": "検索 · Ctrl K",
+    "INTERACTIVE PORTFOLIO": "インタラクティブなポートフォリオ",
+    "The four project previews now open in a gallery with zoom, keyboard controls and direct links to the case studies.": "4つのプロジェクトをギャラリーで拡大表示できます。キーボードで切り替え、各事例の解説に直接移動できます。"
   },
   "skills.openScience": "オープンサイエンス",
   "skills.googleAI": "Google の AI 講座",
@@ -1146,5 +1151,9 @@
   "guide.10.question": "2 回の学習時間をどう合計するのか？",
   "guide.10.answer": "練習用の例です。余分な空白と大文字・小文字の違いを取り除くと、物理の 2 件が同じキーになり、25 分と 10 分の合計は 35 分になります。",
   "guide.11.question": "プロジェクトの状態はどこから来るのか？",
-  "guide.11.answer": "projects.halim.status は JSON 内の一つの値を指します。プロジェクトカードと状況一覧は、どちらもその値を参照します。"
+  "guide.11.answer": "projects.halim.status は JSON 内の一つの値を指します。プロジェクトカードと状況一覧は、どちらもその値を参照します。",
+  "hero.explore": "制作を見る",
+  "folio.expand": "プレビューを拡大",
+  "folio.zoom": "画像を拡大",
+  "social.email": "メール"
 }

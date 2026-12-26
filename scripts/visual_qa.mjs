@@ -381,6 +381,46 @@ for(const vp of requiredViewports){
   await page.close();
 }
 
+// The gallery must be optional, keyboard operable and safe to leave from any slide.
+{
+  const {page,pageErrors,consoleErrors,failedRequests}=await makePage({width:1280,height:820});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(BASE,{waitUntil:"networkidle"});
+  await page.waitForFunction(()=>document.documentElement.dataset.stateReady==="true");
+  const previews=page.locator(".exhibit-art");
+  const dialog=page.locator("#work-viewer");
+  const stage=page.locator(".viewer-stage");
+  await assert("four previews retain direct image links",await previews.count()===4 &&
+    await previews.evaluateAll(items=>items.every(a=>a.href===a.querySelector("img").src)));
+  await assert("reduced motion disables portrait and text animation",await page.locator("#profile").evaluate(
+    el=>el.getAnimations({subtree:true}).length===0));
+  await previews.first().focus();
+  await page.keyboard.press("Enter");
+  await dialog.waitFor({state:"visible"});
+  await assert("Enter opens ATLAS preview",await dialog.locator("h2").innerText()==="ATLAS · Connected World");
+  await page.keyboard.press("ArrowLeft");
+  await assert("gallery wraps to StudySync",await dialog.locator("h2").innerText()==="StudySync Engine");
+  await dialog.locator(".viewer-zoom").click();
+  await assert("zoom exposes a pannable detail view",await stage.evaluate(el=>el.scrollWidth>el.clientWidth*1.8));
+  await page.keyboard.press("ArrowRight");
+  await assert("changing slides restores fit",await stage.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await page.keyboard.press("Escape");
+  await assert("Escape restores thumbnail focus",await dialog.isHidden()&&await previews.first().evaluate(el=>el===document.activeElement));
+  await previews.nth(1).click();
+  await page.locator("#next-work").click();
+  await page.locator("#viewer-link").click();
+  await assert("gallery opens the matching case study",await dialog.isHidden() && new URL(page.url()).hash==="#project-halim");
+  await page.setViewportSize({width:360,height:800});
+  await page.locator("#menu").click();
+  await page.keyboard.press("Escape");
+  await assert("Escape closes mobile navigation and returns focus",await page.locator("#mobile-nav").isHidden()&&await page.evaluate(()=>document.activeElement.id==="menu"));
+  await page.locator("#theme").click();
+  await page.reload({waitUntil:"networkidle"});
+  await assert("mobile light preference survives reload",await page.locator("html").getAttribute("data-theme")==="home");
+  await assert("gallery session has no browser errors",!pageErrors.length&&!consoleErrors.length&&!failedRequests.length,{pageErrors,consoleErrors,failedRequests});
+  await page.close();
+}
+
 await browser.close();
 await fs.writeFile(`${OUT}/report.json`,JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="home">
+<html lang="en" dir="ltr" data-theme="lab">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://dnti07.github.io/resume/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#100f0e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohammad Hammad Faridi — Portfolio">
   <meta property="og:title" content="Mohammad Hammad Faridi · Student, Builder, Researcher">
@@ -26,7 +26,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    // Read the explicit preference before the first paint, even with slow CSS.
+    try {
+      if (localStorage.getItem("mhf-theme") === "home") document.documentElement.dataset.theme = "home";
+    } catch { /* Private browsing can disable storage. */ }
+  </script>
+  <link rel="preload" href="studio/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="studio/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="studio/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="folio.css">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -84,26 +95,38 @@
     ]
   }
   </script>
-<link rel="stylesheet" href="edition.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<div class="grid-bg" aria-hidden="true"></div>
 <header class="topbar" id="top">
-  <a class="brand" href="#top" title="Mohammad Hammad Faridi home"><b>MHF</b><small>Portfolio 2.0</small></a>
+  <a class="brand" href="#profile" title="Mohammad Hammad Faridi home" dir="ltr"><b>MHF</b><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0Q13.2 10.8 24 12 13.2 13.2 12 24 10.8 13.2 0 12 10.8 10.8 12 0Z"/></svg></a>
   <nav class="desktop-nav" aria-label="Primary">
-    <a href="#profile" data-i18n="nav.profile">Profile</a><a href="#academic-path" data-i18n="nav.academics">Academics</a><a href="#work" data-i18n="nav.work">Work</a><a href="#research" data-i18n="nav.research">Research</a><a href="#evidence" data-i18n="nav.evidence">Evidence</a><a href="#credentials" data-i18n="nav.credentials">Credentials</a><a href="#resume" data-i18n="nav.resume">Résumé</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#profile" data-i18n="nav.profile">Profile</a>
+    <a href="#selected-work" data-i18n="nav.work">Work</a>
+    <a href="#research" data-i18n="nav.research">Research</a>
+    <a href="#academic-path" data-i18n="nav.academics">Academics</a>
+    <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="controls">
     <div class="languages" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true" class="active">EN</button><button data-lang="ar" lang="ar" aria-pressed="false">العربية</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div>
-    <button id="theme" class="theme" aria-pressed="false" title="Toggle light / dark mode"><span data-i18n="mode.home">LIGHT</span><i>/</i><span data-i18n="mode.lab">DARK</span></button>
-    <button id="menu" class="menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n="menu">Menu</button>
+    <button id="search-button" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="Control+k Meta+k" title="Search · Ctrl K"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="visually-hidden" data-i18n="search.label">Search record</span></button>
+    <button id="theme" class="theme" aria-pressed="true" title="Toggle light / dark mode"><svg class="glyph sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="glyph moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z"/></svg><span class="visually-hidden" data-i18n="mode.lab">Dark</span></button>
+    <button id="menu" class="menu" aria-expanded="false" aria-controls="mobile-nav"><span class="visually-hidden" data-i18n="menu">Menu</span><i></i><i></i></button>
   </div>
 </header>
-<aside class="section-indicator" aria-hidden="true"><span id="section-index">00</span><i></i><span id="section-label">PROFILE</span></aside>
-<nav id="mobile-nav" class="mobile-nav" hidden>
-  <a href="#profile" data-i18n="nav.profile">Profile</a><a href="#academic-path" data-i18n="nav.academics">Academics</a><a href="#work" data-i18n="nav.work">Work</a><a href="#research" data-i18n="nav.research">Research</a><a href="#evidence" data-i18n="nav.evidence">Evidence</a><a href="#credentials" data-i18n="nav.credentials">Credentials</a><a href="#resume" data-i18n="nav.resume">Résumé</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Primary" hidden>
+  <a href="#profile" data-i18n="nav.profile">Profile</a>
+  <a href="#selected-work" data-i18n="nav.work">Work</a>
+  <a href="#code-guides" data-i18n="guide.nav">How the code works</a>
+  <a href="#research" data-i18n="nav.research">Research</a>
+  <a href="#current-status" data-i18n="current.title">Current status</a>
+  <a href="#academic-path" data-i18n="nav.academics">Academics</a>
+  <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
+  <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
+  <a href="#resume" data-i18n="nav.resume">Résumé</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
 </nav>
 <aside id="reviewer-mode-note" class="reviewer-mode-note" hidden>
   <span><b data-i18n="reviewer.label">REVIEWER VIEW</b><small data-i18n="reviewer.note">Current status · academic path · selected work · research · evidence · résumé</small><small id="reviewer-current-state" class="reviewer-current-state"></small></span>
@@ -112,35 +135,118 @@
 </aside>
 
 <main id="main" tabindex="-1">
-<section class="hero" id="profile">
+<section class="hero" id="profile" aria-labelledby="name">
+  <div class="hero-field" aria-hidden="true"><i></i></div>
   <div class="hero-copy">
-    <p class="micro" data-i18n="hero.kicker">STUDENT · BUILDER · RESEARCHER</p>
-    <h1 dir="ltr"><span>Mohammad</span> <span>Hammad Faridi</span></h1>
-    <p class="hero-role"><span data-state="profile.stage">Current academic stage</span><span aria-hidden="true"> · </span><span data-i18n="hero.role">Software × Data Science × Electronics</span></p>
-    <p class="lede" data-i18n="hero.lede">Building useful software. Exploring data, electronics and the people who use technology.</p>
-    <div class="actions"><a class="btn primary" href="Mohammad-Hammad-Faridi-Resume.pdf" target="_blank" rel="noopener" data-i18n="cta.resume">View résumé</a><a class="btn" href="#selected-work">Selected work</a><a class="btn" href="#code-guides" data-i18n="guide.nav">How the code works</a><a class="btn" href="#evidence" data-i18n="cta.verify">Verify credentials</a></div>
-    <div class="contact-rail" dir="ltr" aria-label="Profile links">
-      <a href="mailto:mhammadfaridi07@gmail.com"><span>EMAIL</span><b>mhammadfaridi07@gmail.com</b></a>
-      <a href="https://linkedin.com/in/hammadfaridi07" target="_blank" rel="noopener"><span>LINKEDIN</span><b>/in/hammadfaridi07 ↗</b></a>
-      <a href="https://github.com/dnti07" target="_blank" rel="noopener"><span>GITHUB</span><b>@dnti07 ↗</b></a>
-      <a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener"><span>ORCID</span><b>0009-0002-3228-3335 ↗</b></a>
+    <p class="overline"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0Q13.2 10.8 24 12 13.2 13.2 12 24 10.8 13.2 0 12 10.8 10.8 12 0Z"/></svg><span data-i18n="hero.kicker">STUDENT · BUILDER · RESEARCHER</span></p>
+    <h1 dir="ltr" id="name"><span>Mohammad</span> <span>Hammad <em>Faridi</em></span></h1>
+    <p class="lede" data-i18n="hero.lede">I build tools for learning and research, from an AI tutor that runs locally to an interactive world atlas.</p>
+    <div class="actions">
+      <a class="btn primary" href="#selected-work"><span data-i18n="hero.explore">Explore work</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      <a class="btn" href="Mohammad-Hammad-Faridi-Resume.pdf" target="_blank" rel="noopener"><span data-i18n="cta.resume">View résumé</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </div>
   <div class="hero-side">
     <figure class="profile-card portrait">
-      <img src="assets/images/profile-672.webp" srcset="assets/images/profile-480.webp 480w, assets/images/profile-672.webp 672w, assets/images/profile-768.webp 768w" sizes="(max-width:720px) 300px, 360px" alt="Mohammad Hammad Faridi" width="1024" height="1536" decoding="async" fetchpriority="high">
-      <figcaption><span>MOHAMMAD HAMMAD FARIDI</span><small data-i18n="photo.caption">Profile portrait</small></figcaption>
+      <div class="dial" aria-hidden="true"></div>
+      <div class="portrait-window"><img src="assets/images/profile-672.webp" srcset="assets/images/profile-480.webp 480w, assets/images/profile-672.webp 672w, assets/images/profile-768.webp 768w" sizes="(max-width: 740px) 220px, (max-width: 1360px) 28vw, 390px" alt="Mohammad Hammad Faridi" width="1024" height="1536" decoding="async" fetchpriority="high"></div>
+      <div class="meridian" aria-hidden="true"></div>
+      <figcaption class="visually-hidden" data-i18n="photo.caption">Profile portrait</figcaption>
     </figure>
-
-
   </div>
-    <aside class="instrument">
-      <div class="instrument-head"><span>LEARNING & PRACTICE</span><span class="signal">ACTIVE</span></div>
-      <dl><div><dt data-i18n="scope.current">CURRENT EXPERIENCE</dt><dd data-state-list-inline="capabilities.currentExperience">Verified record</dd></div><div><dt data-i18n="scope.study">ACTIVE LEARNING</dt><dd data-state-list-inline="capabilities.activeLearning">Verified record</dd></div><div><dt data-i18n="scope.next">FUTURE DIRECTION</dt><dd data-state-list-inline="capabilities.futureDirection">Verified record</dd></div><div><dt data-i18n="scope.rule">WORKING RULE</dt><dd>NOTICE → QUESTION → BUILD → TEST → REFLECT</dd></div></dl>
-    </aside>
+  <div class="hero-baseline">
+    <p class="hero-role"><span data-state="profile.stage">CLASS 12 · PCM</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0Q13.2 10.8 24 12 13.2 13.2 12 24 10.8 13.2 0 12 10.8 10.8 12 0Z"/></svg><span data-i18n="hero.role">Software × Data Science × Electronics</span></p>
+    <nav class="social-links" dir="ltr" aria-label="Profile links">
+      <a href="mailto:mhammadfaridi07@gmail.com"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="visually-hidden" data-i18n="social.email">Email</span></a>
+      <a href="https://linkedin.com/in/hammadfaridi07" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M7.4 10.4v6.3m3.9 0v-6.3m0 2.6c0-3.8 5.6-4 5.6.1v3.6" stroke-width="2.1"/><circle cx="7.4" cy="7.3" r="1.25" fill="currentColor" stroke="none"/></svg><span class="visually-hidden">LinkedIn</span></a>
+      <a href="https://github.com/dnti07" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21.5v-3c0-1.2.4-1.9.9-2.4-4-.5-6.4-2.1-6.4-6.1 0-1.2.5-2.5 1.5-3.5-.4-1.1-.4-2.5.2-3.9 1.5.1 2.9.7 4.2 1.6a12 12 0 0 1 5.2 0c1.3-.9 2.7-1.5 4.2-1.6.6 1.4.6 2.8.2 3.9 1 1 1.5 2.3 1.5 3.5 0 4-2.4 5.6-6.4 6.1.5.5.9 1.2.9 2.4v3m-6-2.4c-3.7 1-4.8-.5-5.5-2-.4-.6-1-.9-1.5-1"/></svg><span class="visually-hidden">GitHub</span></a>
+      <a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M8 10.5v6m3.3-9v9h1.6a4.5 4.5 0 0 0 0-9Z"/><circle cx="8" cy="7.65" r="1.1" fill="currentColor" stroke="none"/></svg><span class="visually-hidden">ORCID</span></a>
+    </nav>
+  </div>
 </section>
 
 <section id="resume-arrival" class="resume-arrival" hidden aria-live="polite"><b data-i18n="arrival">ARRIVED FROM RÉSUMÉ</b><a href="#code-guides" data-i18n="guide.nav">How the code works</a><a href="#evidence" data-i18n="nav.evidence">Evidence</a><a href="#research" data-i18n="nav.research">Research</a><a href="#work" data-i18n="nav.work">Work</a><a href="#credentials" data-i18n="credentials.title">Credentials</a></section>
+
+<section class="selected-highlights" id="selected-work" aria-labelledby="highlights-title">
+  <header>
+    <div>
+      <p class="overline"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0Q13.2 10.8 24 12 13.2 13.2 12 24 10.8 13.2 0 12 10.8 10.8 12 0Z"/></svg><span data-i18n="highlights.kicker">PROJECTS &amp; MILESTONES</span></p>
+      <h2 id="highlights-title" data-i18n="highlights.title">Selected work</h2>
+    </div>
+    <div class="folio-links">
+      <a href="#code-guides"><span data-i18n="guide.nav">How the code works</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      <a href="#evidence"><span data-i18n="cta.verify">Verify credentials</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </header>
+  <div class="highlight-grid">
+    <div class="exhibit">
+      <a class="exhibit-art" href="assets/work/atlas.jpg">
+        <img src="assets/work/atlas.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="914" alt="ATLAS · Connected World">
+        <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
+      </a>
+      <a href="#project-atlas" class="highlight-card atlas-highlight">
+        <span class="highlight-type"><span data-i18n="atlas.type">DATA VISUALISATION</span> · <b data-state-status="projects.atlas.status">OPEN SOURCE</b></span>
+        <h3>ATLAS · Connected World</h3>
+        <p data-i18n="atlas.lead">What changed in India between 2000 and 2022? Explore 32 indicators across 217 economies, then make a country portrait with four histories and their sources.</p>
+        <span class="highlight-proof" data-i18n="atlas.proof">PUBLIC SOURCE · EV-PROJECT-004</span><b data-i18n="highlights.open">View details</b>
+      </a>
+    </div>
+    <div class="exhibit">
+      <a class="exhibit-art" href="assets/work/errata.jpg">
+        <img src="assets/work/errata.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="1010" alt="Errata Health">
+        <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
+      </a>
+      <a href="#project-errata" class="highlight-card">
+        <span class="highlight-type">RESEARCH ENGINEERING · v0.2.0</span>
+        <h3>Errata Health</h3>
+        <p>Can a plausible source link make a reviewer miss a condition? A synthetic healthcare documentation review workspace and reproducible retrieval benchmark.</p>
+        <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-003</span><b data-i18n="highlights.open">View details</b>
+      </a>
+    </div>
+    <div class="exhibit">
+      <a class="exhibit-art" href="assets/work/halim.jpg">
+        <img src="assets/work/halim.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="858" alt="Halim Nexus AI">
+        <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
+      </a>
+      <a href="#project-halim" class="highlight-card">
+        <span class="highlight-type">BUILD · <b data-state-status="projects.halim.status">Verified record</b></span>
+        <h3>Halim Nexus AI</h3>
+        <p data-i18n="selected.halim">Halim Campus V4 combines a Python timetable, marked quizzes and a tutor that runs on the learner’s computer.</p>
+        <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-001</span><b data-i18n="highlights.open">View details</b>
+      </a>
+    </div>
+    <div class="exhibit">
+      <a class="exhibit-art" href="assets/work/study.jpg">
+        <img src="assets/work/study.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="874" alt="StudySync Engine">
+        <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
+      </a>
+      <a href="#project-study" class="highlight-card">
+        <span class="highlight-type">BUILD · <b data-state-status="projects.studysync.status">Verified record</b></span>
+        <h3>StudySync Engine</h3>
+        <p data-i18n="selected.study">StudySync V3 saves paused sessions in SQLite and lets me review file moves before I approve them.</p>
+        <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-002</span><b data-i18n="highlights.open">View details</b>
+      </a>
+    </div>
+    <a href="#research-healthcare" class="highlight-card">
+      <span class="highlight-type">RESEARCH · <b data-state-status="research.healthcare.status">Verified record</b> · <b data-state="research.healthcare.statusDate">Verified record</b></span>
+      <h3>Healthcare AI review</h3>
+      <p data-i18n="selected.health">Independent synthesis of 18 studies, with the editorial critique and methodological gaps kept visible.</p>
+      <span class="highlight-proof">PUBLIC SOURCE · EV-RESEARCH-001</span><b data-i18n="highlights.open">View details</b>
+    </a>
+    <a href="#public-systems" class="highlight-card">
+      <span class="highlight-type">SYSTEMS · VOLUNTEERING</span>
+      <h3>DPG Dialogues 2025</h3>
+      <p data-i18n="selected.dpg">Volunteer exposure that widened the frame from software features to public infrastructure, governance and accessibility.</p>
+      <span class="highlight-proof">SUPPLIED DOCUMENT · EV-VOL-001</span><b data-i18n="highlights.open">View details</b>
+    </a>
+    <a href="#academic-path" class="highlight-card">
+      <span class="highlight-type">ACADEMICS · <b data-state-status="academics.iitm.status">Verified record</b></span>
+      <h3>IIT Madras BS DS&A</h3>
+      <p data-i18n="selected.iitm">Current academic states are rendered from the central status record; the engineering pathway remains separate until independently verified.</p>
+      <span class="highlight-proof">PORTAL EVIDENCE · EV-EDU-001</span><b data-i18n="highlights.open">View details</b>
+    </a>
+  </div>
+</section>
 
 <section class="current-status-panel" id="current-status" aria-labelledby="current-status-title">
   <header>
@@ -164,61 +270,11 @@
     <article><span data-i18n="current.learning">LEARNING</span><div id="current-learning"></div></article>
   </div>
   <div class="status-links"><a href="#academic-path" data-i18n="current.history">Academic status history ↓</a><a href="#experience">Milestone timeline ↓</a><small>Status history is retained; no state advances without evidence.</small></div>
+  <aside class="instrument">
+      <div class="instrument-head"><span>LEARNING & PRACTICE</span><span class="signal">ACTIVE</span></div>
+      <dl><div><dt data-i18n="scope.current">CURRENT EXPERIENCE</dt><dd data-state-list-inline="capabilities.currentExperience">Verified record</dd></div><div><dt data-i18n="scope.study">ACTIVE LEARNING</dt><dd data-state-list-inline="capabilities.activeLearning">Verified record</dd></div><div><dt data-i18n="scope.next">FUTURE DIRECTION</dt><dd data-state-list-inline="capabilities.futureDirection">Verified record</dd></div><div><dt data-i18n="scope.rule">WORKING RULE</dt><dd>NOTICE → QUESTION → BUILD → TEST → REFLECT</dd></div></dl>
+    </aside>
 </section>
-
-<section class="selected-highlights" id="selected-work" aria-labelledby="highlights-title">
-  <header>
-    <p data-i18n="highlights.kicker">30-SECOND REVIEW / SELECTED EVIDENCE</p>
-    <h2 id="highlights-title" data-i18n="highlights.title">Selected work</h2>
-    <span data-i18n="highlights.intro">Seven projects and milestones, each linked to its evidence.</span>
-  </header>
-  <div class="highlight-grid">
-    <a href="#project-atlas" class="highlight-card atlas-highlight">
-      <span class="highlight-type"><span data-i18n="atlas.type">DATA VISUALISATION</span> · <b data-state-status="projects.atlas.status">OPEN SOURCE</b></span>
-      <h3>ATLAS · Connected World</h3>
-      <p data-i18n="atlas.lead">What changed in India between 2000 and 2022? Explore 32 indicators across 217 economies, then make a country portrait with four histories and their sources.</p>
-      <span class="highlight-proof" data-i18n="atlas.proof">PUBLIC SOURCE · EV-PROJECT-004</span><b data-i18n="highlights.open">Inspect work ↗</b>
-    </a>
-    <a href="#project-errata" class="highlight-card">
-      <span class="highlight-type">RESEARCH ENGINEERING · v0.2.0</span>
-      <h3>Errata Health</h3>
-      <p>Can a plausible source link make a reviewer miss a condition? A synthetic healthcare documentation review workspace and reproducible retrieval benchmark.</p>
-      <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-003</span><b data-i18n="highlights.open">Inspect work ↗</b>
-    </a>
-    <a href="#project-halim" class="highlight-card">
-      <span class="highlight-type">BUILD · <b data-state-status="projects.halim.status">Verified record</b></span>
-      <h3>Halim Nexus AI</h3>
-      <p data-i18n="selected.halim">Halim Campus V4 combines a Python timetable, marked quizzes and a tutor that runs on the learner’s computer.</p>
-      <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-001</span><b data-i18n="highlights.open">Inspect work ↗</b>
-    </a>
-    <a href="#project-study" class="highlight-card">
-      <span class="highlight-type">BUILD · <b data-state-status="projects.studysync.status">Verified record</b></span>
-      <h3>StudySync Engine</h3>
-      <p data-i18n="selected.study">StudySync V3 saves paused sessions in SQLite and lets me review file moves before I approve them.</p>
-      <span class="highlight-proof">PUBLIC SOURCE · EV-PROJECT-002</span><b data-i18n="highlights.open">Inspect work ↗</b>
-    </a>
-    <a href="#research-healthcare" class="highlight-card">
-      <span class="highlight-type">RESEARCH · <b data-state-status="research.healthcare.status">Verified record</b> · <b data-state="research.healthcare.statusDate">Verified record</b></span>
-      <h3>Healthcare AI review</h3>
-      <p data-i18n="selected.health">Independent synthesis of 18 studies, with the editorial critique and methodological gaps kept visible.</p>
-      <span class="highlight-proof">PUBLIC SOURCE · EV-RESEARCH-001</span><b data-i18n="highlights.open">Inspect record ↗</b>
-    </a>
-    <a href="#public-systems" class="highlight-card">
-      <span class="highlight-type">SYSTEMS · VOLUNTEERING</span>
-      <h3>DPG Dialogues 2025</h3>
-      <p data-i18n="selected.dpg">Volunteer exposure that widened the frame from software features to public infrastructure, governance and accessibility.</p>
-      <span class="highlight-proof">SUPPLIED DOCUMENT · EV-VOL-001</span><b data-i18n="highlights.open">Inspect context ↗</b>
-    </a>
-    <a href="#academic-path" class="highlight-card">
-      <span class="highlight-type">ACADEMICS · <b data-state-status="academics.iitm.status">Verified record</b></span>
-      <h3>IIT Madras BS DS&A</h3>
-      <p data-i18n="selected.iitm">Current academic states are rendered from the central status record; the engineering pathway remains separate until independently verified.</p>
-      <span class="highlight-proof">PORTAL EVIDENCE · EV-EDU-001</span><b data-i18n="highlights.open">Inspect status ↗</b>
-    </a>
-  </div>
-</section>
-
-
 
 <section class="indexed" id="academic-path">
   <header class="section-head"><p>00 / ACADEMIC PATH</p><h2 data-i18n="path.title">Parallel academic strategy</h2><p data-i18n="path.intro">My academic direction connects data science with electronics. The IIT Madras track records my current qualifier status; the engineering track outlines my intended undergraduate direction.</p></header>
@@ -755,10 +811,27 @@
 
 <footer id="contact"><div><b>Mohammad Hammad Faridi</b><p class="contact-purpose" data-i18n="contact.purpose">Admissions · research · collaboration · technical opportunities</p><span data-state="profile.location">Kanpur, India</span><a href="mailto:mhammadfaridi07@gmail.com">mhammadfaridi07@gmail.com</a></div><nav><a href="https://github.com/dnti07" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hammadfaridi07" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0009-0002-3228-3335" target="_blank" rel="noopener">ORCID</a><a href="v1/">Portfolio 1.0</a><a href="?view=reviewer#profile" data-i18n="footer.reviewer">Reviewer view</a><button class="copy" data-copy="0009-0002-3228-3335" data-i18n="copy.orcid">Copy ORCID</button></nav><p data-i18n="footer.line">Built as a living record of work, evidence and learning.</p></footer>
 
-<button id="search-button" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog"><kbd>Ctrl</kbd><kbd>K</kbd><span data-i18n="search.label">Search record</span></button>
+<dialog id="work-viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <h2 id="viewer-title" aria-live="polite"></h2>
+    <form method="dialog"><button aria-label="Close" autofocus><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  </div>
+  <div class="viewer-stage">
+    <button class="viewer-zoom" aria-pressed="false"><span class="visually-hidden" data-i18n="folio.zoom">Zoom image</span></button>
+  </div>
+  <div class="viewer-bar">
+    <div class="viewer-step">
+      <button id="previous-work" aria-label="Previous project"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <output dir="ltr" id="viewer-position"></output>
+      <button id="next-work" aria-label="Next project"><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <a id="viewer-link" href="#work"><span data-i18n="highlights.open">View details</span></a>
+  </div>
+</dialog>
 <dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-panel"><header><h2 id="search-title" data-i18n="search.title">Search the record</h2><button aria-label="Close">×</button></header><input id="search-input" type="search" autocomplete="off" placeholder="Projects, research, skills, evidence…" aria-label="Search portfolio record"><div id="search-results"></div></form></dialog>
 <dialog id="badge-detail" aria-labelledby="badge-title"><div class="badge-sheet"><form method="dialog"><button id="badge-close" autofocus>Close</button></form><h2 id="badge-title"></h2><a href="#credentials" target="_blank" rel="noopener">Issuer verification ↗</a></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="script.js" defer></script>
 <script src="edition.js" defer></script>
+<script src="folio.js" defer></script>
 </body></html>
