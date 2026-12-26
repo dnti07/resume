@@ -1,5 +1,5 @@
 // Scope the offline shell to this portfolio, which shares a Pages origin with other apps.
-const CACHE = "mhf-v25-folio";
+const CACHE = "mhf-v26-folio";
 const CORE = [
   "./", "index.html", "styles.css", "edition.css", "folio.css", "script.js", "edition.js", "folio.js",
   "iitm-learning.js", "data/portfolio-state.json", "data/iitm-curriculum.json", "manifest.webmanifest",
@@ -11,9 +11,9 @@ const CORE = [
   "assets/images/badges/nasa-open-science.png", "assets/images/badges/google-ai-professional.png",
   "assets/images/badges/google-cloud-network.png", "assets/images/badges/google-ai-essentials.png",
   "assets/images/badges/google-cloud-kubernetes.png",
-  "studio/fonts/instrument-serif-400-normal.woff2", "studio/fonts/instrument-serif-400-italic.woff2",
-  "studio/fonts/inter-400-normal.woff2", "studio/fonts/inter-600-normal.woff2",
-  "studio/fonts/ibm-plex-mono-400-normal.woff2"
+  "assets/fonts/instrument-serif-400-normal.woff2", "assets/fonts/instrument-serif-400-italic.woff2",
+  "assets/fonts/inter-400-normal.woff2", "assets/fonts/inter-600-normal.woff2",
+  "assets/fonts/ibm-plex-mono-400-normal.woff2"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -36,21 +36,41 @@
   <link rel="preload" as="image" href="assets/dial.svg">
   <link rel="preload" as="image" href="assets/meridian.svg">
   <link rel="preload" as="image" imagesrcset="assets/images/profile-480.webp 480w, assets/images/profile-672.webp 672w, assets/images/profile-768.webp 768w" imagesizes="(max-width: 740px) 220px, (max-width: 1360px) 28vw, 390px" fetchpriority="high">
-  <link rel="preload" href="studio/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="studio/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Deeper sections can load alongside the cover. Keep source order for the cascade. -->
-  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="edition.css" media="print" onload="this.media='all'">
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <noscript>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="edition.css">
   </noscript>
-  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" id="cover-css" href="folio.css">
   <script>
-    // A direct link may start in the middle of the page. Load that layout before positioning it.
-    if (location.hash || location.search) {
-      for (const link of document.querySelectorAll('link[media="print"]')) link.media = "all";
-    }
+    // Direct links and restored scroll positions can start inside a detailed record.
+    // For a fresh visit paint the cover first, then load the longer layouts in parallel.
+    (() => {
+      const cover = document.getElementById("cover-css");
+      function records() {
+        if (document.getElementById("record-css")) return;
+        for (const [id, href] of [["record-css", "styles.css"], ["edition-css", "edition.css"]]) {
+          const sheet = document.createElement("link");
+          Object.assign(sheet, {id, href, rel:"stylesheet"});
+          cover.before(sheet);
+        }
+      }
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (location.hash || location.search || (navigation && navigation.type !== "navigate")) {
+        records();
+      } else {
+        for (const action of ["beforeprint", "scroll", "pointerdown", "keydown", "hashchange"]) {
+          window.addEventListener(action, records, {once:true, passive:true});
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+          requestAnimationFrame(() => requestAnimationFrame(records));
+        }, {once:true});
+      }
+    })();
   </script>
   <script type="application/ld+json">
   {

@@ -18,7 +18,8 @@ The portrait, four screenshots and typefaces are served locally. The motion foll
 - `styles.css` and `edition.css` — record layouts, evidence, code guides, badges, RTL support and print styles
 - `folio.css` and `folio.js` — typography, portrait movement, navigation and project viewer
 - `assets/work/` — snapshots of ATLAS, Errata Health, Halim Campus V4 and StudySync V3
-- `studio/fonts/` — local fonts and licences
+- `studio/fonts/` — original local fonts and licences
+- `assets/fonts/` — compact WOFF2 subsets for the portfolio. Rebuild with `python scripts/subset_fonts.py` using FontTools with WOFF support after changing the Latin character set or the italic surname.
 - `script.js` — centralized-state rendering, EN/AR/JA interface, theme, local search and accessibility interactions
 - `data/portfolio-state.json` — single source of truth for current academic, project, research and capability states
 - `data/iitm-curriculum.json` — official-source IIT Madras curriculum snapshot, kept separate from personal course progress
