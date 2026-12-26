@@ -74,6 +74,11 @@ img{max-width:100%}
     --accent:#e5c28a; --accent-2:#846342; --signal:#a9cfb9; --danger:#f4ae8b;
     --metal:#e9c991; --on-metal:#23180c; --halo:#442619;
   }
+  /* Avoid formatting below-fold records twice, before and after their styles arrive. */
+  html[data-cover-first] main>:is(.indexed,#current-status) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 1400px;
+  }
   html { scroll-padding-top:calc(var(--bar) + 12px); }
   main,footer { width:var(--content); }
   main section[id], main .indexed, #contact { scroll-margin-top:0; }

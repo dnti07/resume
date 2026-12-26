@@ -40,7 +40,7 @@ flowchart TD
 
 ## How a code example opens
 
-The [guide index](index.html#L562) uses a `summary` for each question and a `details` element for its answer. These open with a keyboard even before filtering is available. Each source link targets the file with a line number. The second link opens the repository’s `CODE_GUIDE.md`. Filtering hides unrelated entries and keeps a matching item open. A link such as [guide 5](https://dnti07.github.io/resume/#guide-5) clears the filter and opens Decision Forge.
+The [guide index](index.html#L572) uses a `summary` for each question and a `details` element for its answer. These open with a keyboard even before filtering is available. Each source link targets the file with a line number. The second link opens the repository’s `CODE_GUIDE.md`. Filtering hides unrelated entries and keeps a matching item open. A link such as [guide 5](https://dnti07.github.io/resume/#guide-5) clears the filter and opens Decision Forge.
 
 The [two-page PDF](Mohammad-Hammad-Faridi-Resume.pdf) is a separate publication. Its links and QR code point back to the online guides. Editing a JSON field does not regenerate the PDF. Keep the [prior PDF](Mohammad-Hammad-Faridi-Resume-Previous.pdf) when publishing a replacement. The [profile README](https://github.com/dnti07/dnti07) also links to the index.
 

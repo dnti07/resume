@@ -1,5 +1,5 @@
 // Scope the offline shell to this portfolio, which shares a Pages origin with other apps.
-const CACHE = "mhf-v26-folio";
+const CACHE = "mhf-v27-folio";
 const CORE = [
   "./", "index.html", "styles.css", "edition.css", "folio.css", "script.js", "edition.js", "folio.js",
   "iitm-learning.js", "data/portfolio-state.json", "data/iitm-curriculum.json", "manifest.webmanifest",

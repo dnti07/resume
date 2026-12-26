@@ -47,30 +47,40 @@
   </noscript>
   <link rel="stylesheet" id="cover-css" href="folio.css">
   <script>
-    // Direct links and restored scroll positions can start inside a detailed record.
-    // For a fresh visit paint the cover first, then load the longer layouts in parallel.
-    (() => {
+    // Let the cover paint before laying out the long academic record. A direct
+    // link, restored page or early interaction needs the complete layout immediately.
+    window.recordLayout = new Promise(resolve => {
+      const root = document.documentElement;
       const cover = document.getElementById("cover-css");
+      const events = ["beforeprint", "scroll", "pointerdown", "keydown", "hashchange"];
+      let started = false;
       function records() {
-        if (document.getElementById("record-css")) return;
-        for (const [id, href] of [["record-css", "styles.css"], ["edition-css", "edition.css"]]) {
-          const sheet = document.createElement("link");
-          Object.assign(sheet, {id, href, rel:"stylesheet"});
-          cover.before(sheet);
-        }
+        if (started) return;
+        started = true;
+        events.forEach(name => window.removeEventListener(name, records));
+        const styles = ["styles.css", "edition.css"].map(href => new Promise(done => {
+          const link = document.createElement("link");
+          link.onload = link.onerror = done;
+          link.rel = "stylesheet";
+          link.href = href;
+          cover.before(link);
+        }));
+        Promise.all(styles).then(() => {
+          root.removeAttribute("data-cover-first");
+          resolve();
+        });
       }
       const navigation = performance.getEntriesByType("navigation")[0];
       if (location.hash || location.search || (navigation && navigation.type !== "navigate")) {
         records();
       } else {
-        for (const action of ["beforeprint", "scroll", "pointerdown", "keydown", "hashchange"]) {
-          window.addEventListener(action, records, {once:true, passive:true});
-        }
-        document.addEventListener("DOMContentLoaded", () => {
+        root.setAttribute("data-cover-first", "");
+        events.forEach(name => window.addEventListener(name, records, {passive:true}));
+        window.addEventListener("load", () => {
           requestAnimationFrame(() => requestAnimationFrame(records));
         }, {once:true});
       }
-    })();
+    });
   </script>
   <script type="application/ld+json">
   {

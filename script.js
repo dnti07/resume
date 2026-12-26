@@ -94,7 +94,7 @@ async function applyLang(next){
     const value=map[el.dataset.i18n]??EN_BASE[el.dataset.i18n];
     if(typeof value==="string" && (lang!=="en" || el.textContent!==value))el.textContent=localText(value);
   });
-  localizeStatic();
+  if (lang !== "en" || document.documentElement.dataset.languageReady) localizeStatic();
   // Keep the document language, active record and open search in sync.
   // Rendering again here translates dynamic labels without changing state.
 
@@ -315,7 +315,8 @@ async function loadPortfolioState(){
 
 applyTheme(theme);
 void applyLang(savedLanguage);
-void loadPortfolioState();
+// The static profile and controls are usable while the detailed styles arrive.
+void (window.recordLayout || Promise.resolve()).then(loadPortfolioState);
 let iitmCurriculumLoading=false;
 const ensureIitmCurriculum=()=>{
   if(iitmCurriculum||iitmCurriculumLoading) return;

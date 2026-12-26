@@ -143,7 +143,7 @@
   };
   addEventListener("scroll", progress, {passive:true});
   addEventListener("resize", progress);
-  progress();
+  if (location.hash) requestAnimationFrame(progress);
   if (!("IntersectionObserver" in window)) return;
   const links = [...document.querySelectorAll(".desktop-nav a")];
   const category = {
