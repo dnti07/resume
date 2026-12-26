@@ -1,11 +1,12 @@
 // Scope the offline shell to this portfolio, which shares a Pages origin with other apps.
-const CACHE = "mhf-v24-folio";
+const CACHE = "mhf-v25-folio";
 const CORE = [
   "./", "index.html", "styles.css", "edition.css", "folio.css", "script.js", "edition.js", "folio.js",
   "iitm-learning.js", "data/portfolio-state.json", "data/iitm-curriculum.json", "manifest.webmanifest",
   "translations/ar.json", "translations/ja.json", "assets/icons/icon.svg",
   "assets/dial.svg", "assets/meridian.svg", "assets/silk.svg",
   "assets/images/profile-480.webp", "assets/images/profile-672.webp", "assets/images/profile-768.webp",
+  "assets/work/atlas-720.webp", "assets/work/errata-720.webp", "assets/work/halim-720.webp", "assets/work/study-720.webp",
   "assets/images/dpg-group.webp", "assets/images/dpg-certificate.webp",
   "assets/images/badges/nasa-open-science.png", "assets/images/badges/google-ai-professional.png",
   "assets/images/badges/google-cloud-network.png", "assets/images/badges/google-ai-essentials.png",

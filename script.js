@@ -48,8 +48,8 @@ function localText(value){
   return text.replace(trimmed,translated);
 }
 function localizeStatic(){
-  for(const [node,original] of textSources){if(node.isConnected)node.textContent=localText(original);}
-  for(const [el,attr,original] of attributeSources){el.setAttribute(attr,localText(original));}
+  for(const [node,original] of textSources){if(node.isConnected && (lang!=="en" || node.textContent!==original))node.textContent=localText(original);}
+  for(const [el,attr,original] of attributeSources){if(lang!=="en" || el.getAttribute(attr)!==original)el.setAttribute(attr,localText(original));}
   document.title=lang==="ar"?"Mohammad Hammad Faridi · طالب ومطوّر وباحث":lang==="ja"?"Mohammad Hammad Faridi · 学生・開発者・研究者":"Mohammad Hammad Faridi · Student, Builder, Researcher";
 }
 async function languageMap(code){
@@ -92,7 +92,7 @@ async function applyLang(next){
   });
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     const value=map[el.dataset.i18n]??EN_BASE[el.dataset.i18n];
-    if(typeof value==="string")el.textContent=localText(value);
+    if(typeof value==="string" && (lang!=="en" || el.textContent!==value))el.textContent=localText(value);
   });
   localizeStatic();
   // Keep the document language, active record and open search in sync.

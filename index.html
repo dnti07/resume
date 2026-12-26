@@ -32,12 +32,26 @@
       if (localStorage.getItem("mhf-theme") === "home") document.documentElement.dataset.theme = "home";
     } catch { /* Private browsing can disable storage. */ }
   </script>
+  <link rel="preload" as="image" href="assets/silk.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/dial.svg">
+  <link rel="preload" as="image" href="assets/meridian.svg">
+  <link rel="preload" as="image" imagesrcset="assets/images/profile-480.webp 480w, assets/images/profile-672.webp 672w, assets/images/profile-768.webp 768w" imagesizes="(max-width: 740px) 220px, (max-width: 1360px) 28vw, 390px" fetchpriority="high">
   <link rel="preload" href="studio/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="studio/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="studio/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="edition.css">
+  <!-- Deeper sections can load alongside the cover. Keep source order for the cascade. -->
+  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="edition.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="edition.css">
+  </noscript>
   <link rel="stylesheet" href="folio.css">
+  <script>
+    // A direct link may start in the middle of the page. Load that layout before positioning it.
+    if (location.hash || location.search) {
+      for (const link of document.querySelectorAll('link[media="print"]')) link.media = "all";
+    }
+  </script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -181,7 +195,7 @@
   <div class="highlight-grid">
     <div class="exhibit">
       <a class="exhibit-art" href="assets/work/atlas.jpg">
-        <img src="assets/work/atlas.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="914" alt="ATLAS · Connected World">
+        <img src="assets/work/atlas.jpg" srcset="assets/work/atlas-720.webp 720w" sizes="(max-width: 740px) 95vw, 45vw" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="914" alt="ATLAS · Connected World">
         <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
       </a>
       <a href="#project-atlas" class="highlight-card atlas-highlight">
@@ -193,7 +207,7 @@
     </div>
     <div class="exhibit">
       <a class="exhibit-art" href="assets/work/errata.jpg">
-        <img src="assets/work/errata.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="1010" alt="Errata Health">
+        <img src="assets/work/errata.jpg" srcset="assets/work/errata-720.webp 720w" sizes="(max-width: 740px) 95vw, 45vw" loading="lazy" decoding="async" fetchpriority="low" width="1440" height="1010" alt="Errata Health">
         <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
       </a>
       <a href="#project-errata" class="highlight-card">
@@ -205,7 +219,7 @@
     </div>
     <div class="exhibit">
       <a class="exhibit-art" href="assets/work/halim.jpg">
-        <img src="assets/work/halim.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="858" alt="Halim Nexus AI">
+        <img src="assets/work/halim.jpg" srcset="assets/work/halim-720.webp 720w" sizes="(max-width: 740px) 95vw, 45vw" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="858" alt="Halim Nexus AI">
         <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
       </a>
       <a href="#project-halim" class="highlight-card">
@@ -217,7 +231,7 @@
     </div>
     <div class="exhibit">
       <a class="exhibit-art" href="assets/work/study.jpg">
-        <img src="assets/work/study.jpg" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="874" alt="StudySync Engine">
+        <img src="assets/work/study.jpg" srcset="assets/work/study-720.webp 720w" sizes="(max-width: 740px) 95vw, 45vw" loading="lazy" decoding="async" fetchpriority="low" width="1280" height="874" alt="StudySync Engine">
         <span><span class="visually-hidden" data-i18n="folio.expand">Enlarge preview</span><svg class="glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></span>
       </a>
       <a href="#project-study" class="highlight-card">

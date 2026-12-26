@@ -38,9 +38,14 @@
     position = (index + previews.length) % previews.length;
     const preview = previews[position];
     const record = preview.nextElementSibling;
-    const image = preview.querySelector("img").cloneNode();
-    image.loading = "eager";
-    image.fetchPriority = "auto";
+    const thumbnail = preview.querySelector("img");
+    const image = new Image();
+    image.alt = thumbnail.alt;
+    image.addEventListener("error", () => {
+      // The offline shell includes the compact previews. Full screens load on demand.
+      if (thumbnail.currentSrc && thumbnail.currentSrc !== image.src) image.src = thumbnail.currentSrc;
+    }, {once:true});
+    image.src = preview.href;
     image.draggable = false;
     zoom.querySelector("img")?.remove();
     zoom.append(image);

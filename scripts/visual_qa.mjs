@@ -394,10 +394,20 @@ for(const vp of requiredViewports){
     await previews.evaluateAll(items=>items.every(a=>a.href===a.querySelector("img").src)));
   await assert("reduced motion disables portrait and text animation",await page.locator("#profile").evaluate(
     el=>el.getAnimations({subtree:true}).length===0));
+  await assert("the gallery loads compact previews",await previews.evaluateAll(async items=>{
+    const images=items.map(a=>a.querySelector("img"));
+    for (const image of images) image.loading="eager";
+    await Promise.all(images.map(image=>image.decode()));
+    return images.every(image=>image.currentSrc.endsWith("-720.webp"));
+  }));
   await previews.first().focus();
   await page.keyboard.press("Enter");
   await dialog.waitFor({state:"visible"});
   await assert("Enter opens ATLAS preview",await dialog.locator("h2").innerText()==="ATLAS · Connected World");
+  await assert("the viewer loads a full size image",await stage.locator("img").evaluate(async img=>{
+    await img.decode();
+    return img.naturalWidth===1440&&img.currentSrc.endsWith("atlas.jpg");
+  }));
   await page.keyboard.press("ArrowLeft");
   await assert("gallery wraps to StudySync",await dialog.locator("h2").innerText()==="StudySync Engine");
   await dialog.locator(".viewer-zoom").click();
