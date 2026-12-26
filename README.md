@@ -1,5 +1,7 @@
 # Mohammad Hammad Faridi — Portfolio
 
+**[How the code works](CODE_GUIDE.md)** · Trace a project record through the multilingual HTML, project guides and PDF.
+
 Evidence-first multilingual academic + engineering portfolio designed for GitHub Pages.
 
 ## Public site

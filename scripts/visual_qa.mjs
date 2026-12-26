@@ -113,6 +113,22 @@ async function assert(name,condition,details={}){
   await assert("project states are populated",state.projects.halim.status==="PROTOTYPE"&&state.projects.studysync.status==="OPEN SOURCE",{halim:state.projects.halim.status,studysync:state.projects.studysync.status});
   await assert("project lifecycle transitions are centralized",Object.values(state.projects).every(item=>item.transitionModel==="project"&&state.transitionModels.project?.[item.status]),{projects:state.projects,model:state.transitionModels.project});
   await assert("source-mapped project evidence exists",(await page.locator("#work .source-mapped").count())===2,{count:await page.locator("#work .source-mapped").count()});
+  const guides=await page.locator("#code-guides details").evaluateAll(items=>items.map(item=>({
+    guide:item.querySelector(".guide-inside p+a")?.href,
+    source:item.querySelector(".guide-source a")?.href,
+    code:item.querySelector("code")?.textContent,
+    answer:item.querySelector(".guide-inside p")?.textContent
+  })));
+  await assert("eleven code guides each have a distinct walkthrough and a source example",
+    guides.length===11 && new Set(guides.map(item=>item.guide)).size===11 &&
+    guides.every(item=>item.guide?.endsWith("/CODE_GUIDE.md") && item.source?.includes("#L") && item.code && item.answer), {guides});
+  for(const [group,total] of [["python",3],["data",2],["tools",6],["all",11]]){
+    await page.locator('#code-guides [data-group="'+group+'"]').evaluate(button=>button.click());
+    await assert("guide filter "+group,
+      await page.locator("#code-guides details:not([hidden])").count()===total &&
+      await page.locator("#code-guides details[open]:not([hidden])").count()===1);
+  }
+  await page.locator("#guide-1").evaluate(row=>{row.open=true;});
   await assert("research dates are prominent",(await page.locator("#research .research-statusbar").count())===2);
   await assert("timeline taxonomy distinguishes project and research",(await page.locator('#experience [data-kind="project"]').count())>=2&&(await page.locator('#experience [data-kind="research"]').count())>=2,{projects:await page.locator('#experience [data-kind="project"]').count(),research:await page.locator('#experience [data-kind="research"]').count()});
   const ogW=await page.locator('meta[property="og:image:width"]').getAttribute("content");

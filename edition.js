@@ -37,3 +37,34 @@
   labels();
   new MutationObserver(labels).observe(document.documentElement, {attributes:true, attributeFilter:["data-language-ready"]});
 })();
+
+// Keep all guides usable as native disclosure controls before JavaScript loads.
+(() => {
+  const shelf = document.getElementById("code-guides");
+  if (!shelf) return;
+  const filters = shelf.querySelector(".guide-filters");
+  const buttons = [...filters.querySelectorAll("button")];
+  const guides = [...shelf.querySelectorAll("details")];
+  function select(group, chosen) {
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.group === group)));
+    guides.forEach(item => {
+      item.hidden = group !== "all" && group !== item.dataset.subject;
+    });
+    const current = chosen || guides.find(item => item.open && !item.hidden) || guides.find(item => !item.hidden);
+    guides.forEach(item => { item.open = item === current; });
+  }
+  function reveal() {
+    const target = guides.find(item => "#" + item.id === location.hash);
+    if (!target) return;
+    select("all", target);
+    target.scrollIntoView({block: "start", behavior: "instant"});
+  }
+  filters.hidden = false;
+  buttons.forEach(button => button.addEventListener("click", () => select(button.dataset.group)));
+  window.addEventListener("hashchange", reveal);
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#guide-"]');
+    if (link && location.hash === link.hash) reveal();
+  });
+  if (location.hash.startsWith("#guide-")) window.addEventListener("load", reveal, {once: true});
+})();

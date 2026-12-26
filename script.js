@@ -364,6 +364,12 @@ $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navi
 
 const dialog=$("#search-dialog"),input=$("#search-input"),results=$("#search-results");
 const index=[
+{label:"How the code works",meta:"CODE / architecture / guides / walkthroughs",href:"#code-guides"},
+...$$(".guide-shelf details").map(item=>({
+ label:item.querySelector("strong").textContent,
+ meta:"CODE / "+item.querySelector(".guide-source a").textContent,
+ href:"#"+item.id
+})),
 {label:"Selected work",meta:"FAST PATH / projects / research / academics",href:"#selected-work"},
 {label:"Current status",meta:"VERIFIED STATE / academics / projects / research",href:"#current-status"},
 {label:"Academic status",meta:"IIT MADRAS / engineering pathway / status history",href:"#academic-path"},
@@ -372,8 +378,8 @@ const index=[
 {label:"Résumé",meta:"COMPRESSED RECORD / PDF",href:"#resume"},
 {label:"Contact",meta:"EMAIL / LinkedIn / GitHub / ORCID",href:"#contact"},
 {label:"ATLAS · Connected World",meta:"PROJECT / interactive globe / world data / history",href:"#project-atlas"},
-{label:"Halim Nexus AI",meta:"PROJECT / Python / AI / SQLite / Twilio",href:"#work"},
-{label:"StudySyncEngine",meta:"PROJECT / OCR / local automation / privacy",href:"#work"},
+{label:"Halim Nexus AI",meta:"PROJECT / Python / PySide6 / Qwen / SQLite",href:"#project-halim"},
+{label:"StudySync Engine",meta:"PROJECT / Python / OCR / SQLite / local automation",href:"#project-study"},
 {label:"AI-Assisted Healthcare Systems",meta:"RESEARCH / status history / methodology / Zenodo",href:"#research"},
 {label:"METABASIS / Books vs. Reels",meta:"RESEARCH / context compression",href:"#research"},
 {label:"IIT Madras BS Data Science and Applications",meta:"ACADEMIC / current state / portal evidence",href:"#academic-path"},
@@ -385,7 +391,7 @@ const index=[
 {label:"Python / OCR / SQLite / Google Cloud",meta:"SKILLS / linked to work",href:"#work"}
 ];
 function render(q=""){
- const v=q.trim().toLocaleLowerCase(),items=index.filter(x=>(x.label+" "+x.meta+" "+localText(x.label)+" "+localText(x.meta)+" "+(document.querySelector(x.href+" h2")?.textContent||"")).toLocaleLowerCase().includes(v)).slice(0,8);
+ const v=q.trim().toLocaleLowerCase(),items=index.filter(x=>v||!x.href.startsWith("#guide-")).filter(x=>(x.label+" "+x.meta+" "+localText(x.label)+" "+localText(x.meta)+" "+(document.querySelector(x.href+" h2, "+x.href+" summary")?.textContent||"")).toLocaleLowerCase().includes(v)).slice(0,8);
  results.innerHTML=items.map(x=>'<a class="search-result" href="'+x.href+'"><small>'+localText(x.meta)+'</small>'+localText(x.label)+'</a>').join("") || '<p class="search-result">'+localText('No matching record.')+'</p>';
  $$(".search-result[href]",results).forEach(a=>a.addEventListener("click",()=>dialog.close()));
 }
